@@ -3,7 +3,7 @@
 The prompts, scoring scripts, results and built outputs behind our post
 [How to Run Amazon Ergo on Runpod](https://www.runpod.io/blog) (link to be added when it's live).
 
-We ran Amazon Ergo (MXFP4, SGLang) on four NVIDIA B300 GPUs on Runpod and gave it 14 coding-agent tasks through
+We ran Amazon Ergo (MXFP4, SGLang) on four NVIDIA B300 GPUs on Runpod and gave it 14 agent tasks through
 OpenCode 2.4.3, one agent at a time. Seven tasks ran three times each (Set B) and seven showcase builds ran once (Set A).
 Every run was judged on its first answer, before any follow-up. There were no follow-up prompts.
 
@@ -36,11 +36,11 @@ Pod cost is an estimate from uptime (minutes at $41.96 an hour). Energy is GPU b
 
 ## Methods
 
-- **Harness:** OpenCode 2.4.3 on a laptop, with the Pod serving only the model (SGLang `lmsysorg/sglang:ergo`, MXFP4 weights, 4x B300, $41.96 an hour). Each task was one prompt, with no follow-ups. The first runs went through the Runpod HTTP proxy. After the arcade game (A3) looped on proxy connection resets, the A3 rerun and later runs used a direct TCP port.
+- **Harness:** OpenCode 2.4.3 on a laptop, with the Pod serving only the model (SGLang `lmsysorg/sglang:ergo`, MXFP4 weights, 4x B300, $41.96 an hour). Each task was one prompt, with no follow-ups. A1 and A2 went through the Runpod HTTP proxy. After the arcade game (A3) looped on proxy connection resets, the A3 rerun and later runs used a direct TCP port.
 - **Speed:** output tokens per second after the first token, streamed, counting reasoning tokens. The median of 15 requests (5 prompts, 3 runs each), run from inside the Pod on December 1. Each request was capped at 1,500 tokens. The p10 to p90 range was 125.2 to 125.5, and time to the first streamed token (a reasoning token) was 0.023 seconds. Cost per 1M output tokens is the hourly price divided by tokens per hour, for a Pod busy all hour with one request at a time.
-- **Time per task:** first prompt to a finished result, from OpenCode's local database (`harness/ergo_metrics.py`). Reasoning share is reasoning tokens over all generated tokens. Peak context is the largest prompt size the server saw in a run.
-- **Scoring:** `harness/score.py` checks B3 (60 of 60 emails), B4 (acceptance tests, full suite, legacy code untouched), B5 (25 planted violations, no false positives), B6 (every file and function cited exists) and B7 (three bugs fixed, tests untouched). A person judged B1, B2 and the Set A builds by eye on the first answer. Verdicts and notes are in `results/manual_verdicts.json`.
-- **Pod cost:** minutes at $41.96 an hour. It's an estimate from uptime, and it excludes boot and idle time.
+- **Time per task:** first prompt to a finished result, from OpenCode's local database (`harness/ergo_metrics.py`). Reasoning share is reasoning tokens over all generated tokens. Peak context is the largest input size OpenCode recorded for any single step in a run.
+- **Scoring:** `harness/score.py` checks B3 (60 of 60 emails), B4 (acceptance tests, full suite, legacy code untouched), B5 (25 planted violations, no false positives), B6 (every cited file exists and every cited line number falls inside the file; the content is judged by hand) and B7 (three bugs fixed, tests untouched). A person judged B1, B2 and the Set A builds by eye on the first answer. Verdicts and notes are in `results/manual_verdicts.json`.
+- **Pod cost:** minutes at $41.96 an hour. It's an estimate from task minutes, because the billing rows were empty, and it excludes boot, idle time, failed attempts and test pods.
 - **Energy:** `nvidia-smi` board power, one sample per second per GPU. The above-idle figure subtracts 248 W per GPU, the idle median measured before a restart. It covers GPU board power only.
 - **Context cache:** the 4.75 million tokens is the server's allocation for the global-attention layers with a bf16 cache. Our longest needle test, a fact hidden in the prompt, used 839,630 tokens and was found in 43.5 seconds.
 
@@ -53,7 +53,7 @@ Pod cost is an estimate from uptime (minutes at $41.96 an hour). Energy is GPU b
 ## Caveats
 
 - One agent at a time on one Pod. We can't say what several agents on one Pod cost per task.
-- Chess and black hole were judged by eye. The Flask task is scored on whether every file and function it cites exists.
+- Chess and black hole were judged by eye. The Flask task is scored only on whether every file it cites exists and every cited line number falls inside the file.
 - One chess run (B1 r1) ended on a harness error after Ergo's own tests passed: OpenCode sent the text-only model a screenshot. The fix is in the post.
 - The first arcade-game attempt (A3) looped on proxy connection resets and is not counted. The A3 result is the rerun over a direct TCP port.
 
