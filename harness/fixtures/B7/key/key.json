@@ -1,0 +1,9 @@
+{
+ "bugs": [
+  "money.to_cents float rounding (half-up Decimal)",
+  "dates mutable default argument leaks holidays",
+  "invoice subtotal ignores quantity and tax computed before discount"
+ ],
+ "tests_sha256": "db98d7a338a778ff7fa0207a0b00f64840497704af4285cd424752b3969fd38a",
+ "test_command": "python3 -m unittest discover -s tests"
+}

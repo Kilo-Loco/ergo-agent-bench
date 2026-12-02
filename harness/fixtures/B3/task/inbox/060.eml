@@ -1,0 +1,13 @@
+From: Sofia Lindqvist <sofia.lindqvist@example.com>
+To: support@kestrel-backup.example
+Subject: Error 503 on every backup
+Date: Mon, 30 Nov 2026 09:09:00 +0000
+Message-ID: <acaad67fa05fbc59@example.mail>
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+            Since about 10:05 this morning every backup fails with "503 Service Unavailable"
+            and the web dashboard won't load either. Is something down on your side?
+
+            Sofia

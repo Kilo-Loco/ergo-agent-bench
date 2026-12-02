@@ -1,0 +1,13 @@
+From: Maya Osei <maya.osei@example.com>
+To: support@kestrel-backup.example
+Subject: Backups all failing since this morning
+Date: Sat, 28 Nov 2026 11:18:00 +0000
+Message-ID: <4459af0048828100@example.mail>
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+            Since about 8:20 this morning every backup fails with "503 Service Unavailable"
+            and the web dashboard won't load either. Is something down on your side?
+
+            Maya

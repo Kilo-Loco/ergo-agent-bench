@@ -1,0 +1,31 @@
+id,rule,reason
+EXP-00017,E6,Notes say the team dinner included two bottles of wine; alcohol is not reimbursable.
+EXP-00054,E7,"Submitted 2026-11-26, 83 days after the 2026-09-04 expense date; limit is 60 days."
+EXP-00087,E3,Ground claim dated Sunday 2026-07-19 has no approval_id.
+EXP-00137,E5,Split purchase: 3 claims by Liam Tanaka at PaperWorks on 2026-09-16 total $590.34 without an approval_id.
+EXP-00176,E5,Split purchase: 3 claims by Noah Duarte at Studio Supply Co on 2026-09-15 total $772.44 without an approval_id.
+EXP-00222,E4,"Duplicate of EXP-00905: same employee, merchant, date and amount (Lucas Ramos, MetroCab, 2026-09-09, $41.64); submitted later on 2026-09-27."
+EXP-00247,E1,"Meal claim is $119.11 for 1 attendee ($119.11 per attendee), exceeding the $75 limit."
+EXP-00278,E1,"Meal claim is $94.49 for 1 attendee ($94.49 per attendee), exceeding the $75 limit."
+EXP-00336,E5,Split purchase: 3 claims by Noah Duarte at Studio Supply Co on 2026-09-15 total $772.44 without an approval_id.
+EXP-00408,E1,"Meal claim is $187.41 for 2 attendees ($93.705 per attendee), exceeding the $75 limit."
+EXP-00505,E1,"Meal claim is $93.56 for 1 attendee ($93.56 per attendee), exceeding the $75 limit."
+EXP-00595,E4,"Duplicate of EXP-01370: same employee, merchant, date and amount (Leah Duarte, PaperWorks, 2026-07-03, $179.72); submitted later on 2026-07-13."
+EXP-00675,E5,Split purchase: 3 claims by Liam Tanaka at PaperWorks on 2026-09-16 total $590.34 without an approval_id.
+EXP-00703,E7,"Submitted 2026-11-10, 75 days after the 2026-08-27 expense date; limit is 60 days."
+EXP-00729,E5,Split purchase: 3 claims by Noah Duarte at Studio Supply Co on 2026-09-15 total $772.44 without an approval_id.
+EXP-00946,E4,"Duplicate of EXP-01778: same employee, merchant, date and amount (Lucas Adeyemi, Harborview Hotel, 2026-07-15, $188.09); submitted later on 2026-08-16."
+EXP-00950,E2,Claim is $55.81 but receipt is 'no'; claims of $25.00 or more require a receipt.
+EXP-01014,E2,Claim is $162.64 but receipt is 'no'; claims of $25.00 or more require a receipt.
+EXP-01116,E7,"Submitted 2026-10-25, 108 days after the 2026-07-09 expense date; limit is 60 days."
+EXP-01121,E3,Airfare claim dated Saturday 2026-09-05 has no approval_id.
+EXP-01173,E2,Claim is $31.48 but receipt is 'no'; claims of $25.00 or more require a receipt.
+EXP-01204,E3,Ground claim dated Saturday 2026-07-18 has no approval_id.
+EXP-01341,E6,"Merchant is The Barrel Room Bar, a bar; alcohol is not reimbursable."
+EXP-01382,E5,Split purchase: 2 claims by Noah Duarte at OfficeMart on 2026-09-14 total $635.73 without an approval_id.
+EXP-01464,E7,"Submitted 2026-12-18, 134 days after the 2026-08-06 expense date; limit is 60 days."
+EXP-01527,E5,Split purchase: 3 claims by Liam Tanaka at PaperWorks on 2026-09-16 total $590.34 without an approval_id.
+EXP-01549,E5,Split purchase: 2 claims by Noah Duarte at OfficeMart on 2026-09-14 total $635.73 without an approval_id.
+EXP-01573,E6,Notes mention beer and cocktails; alcohol is not reimbursable.
+EXP-01651,E3,Ground claim dated Sunday 2026-09-06 has no approval_id.
+EXP-01892,E2,Claim is $26.52 but receipt is 'no'; claims of $25.00 or more require a receipt.

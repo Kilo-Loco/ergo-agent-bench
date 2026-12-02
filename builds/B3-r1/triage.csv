@@ -1,0 +1,61 @@
+file,from_name,from_email,subject,category,urgency,duplicate_of,rule
+001.eml,Felix Varga,felix.varga@example.net,Accidental upgrade,billing,P3,no,R1
+002.eml,Zoe Fischer,zoe.fischer@example.com,Can't sign in,account_access,P2,no,R9
+003.eml,Diego Adeyemi,diego.adeyemi@example.org,Feature idea,feature_request,P4,no,R8
+004.eml,Felix Lindqvist,felix.lindqvist@example.com,Restore keeps failing,technical,P2,no,R9
+005.eml,Maya Osei,maya.osei@example.com,Backups all failing since this morning,outage,P1,no,R5
+006.eml,Felix Fischer,felix.fischer@example.net,Dark mode,feature_request,P4,no,R8
+007.eml,Ava Kowalski,ava.kowalski@example.com,Feature request,feature_request,P4,no,R8
+008.eml,Amara Ramos,amara.ramos@example.net,Charged by mistake,billing,P3,no,R1
+009.eml,Arjun Petrov,arjun.petrov@example.net,Please cancel my subscription,cancellation,P3,no,R6
+010.eml,Theo Novak,theo.novak@example.com,Intermittent problem,technical,P3,no,R9
+011.eml,Amara Duarte,amara.duarte@example.com,Feature request,feature_request,P4,no,R8
+012.eml,Omar Tanaka,omar.tanaka@example.org,Can't reach your servers,outage,P1,no,R5
+013.eml,Nadia Castillo,nadia.castillo@example.net,Do you offer a discount for non-profits?,billing,P3,no,R9
+014.eml,Amara Kowalski,amara.kowalski@example.org,Backup not working at all,technical,P2,no,R9
+015.eml,Jonas Osei,jonas.osei@example.org,Dashboard down,outage,P1,no,R5
+016.eml,Maya Ramos,maya.ramos@example.net,Please cancel my subscription,cancellation,P3,no,R6
+017.eml,Hana Nakamura,hana.nakamura@example.com,Unknown device on my account,security,P1,no,R4
+018.eml,Clara Nakamura,clara.nakamura@example.com,Notifications,technical,P4,no,R9
+019.eml,Owen Nakamura,owen.nakamura@example.net,Can't reach your servers,outage,P1,no,R5
+020.eml,Elena Novak,elena.novak@example.com,Someone else is logged into my account,security,P1,no,R4
+021.eml,Ravi Quinn,ravi.quinn@example.net,Backup not working at all,technical,P2,no,R9
+022.eml,Ines Brennan,ines.brennan@example.net,Question,technical,P4,no,R9
+023.eml,Amara Novak,amara.novak@example.com,Intermittent problem,technical,P3,no,R9
+024.eml,Leah Duarte,leah.duarte@example.net,Charged by mistake,billing,P3,no,R1
+025.eml,Tariq Lindqvist,tariq.lindqvist@example.com,Got a weird email pretending to be you,security,P1,no,R4
+026.eml,Mina Nakamura,mina.nakamura@example.org,Intermittent problem,technical,P3,no,R9
+027.eml,Ava Tanaka,ava.tanaka@example.org,Feature request,feature_request,P4,no,R8
+028.eml,Diego Lindqvist,diego.lindqvist@example.net,Synology support,feature_request,P4,no,R8
+029.eml,Jonas Tanaka,jonas.tanaka@example.org,Backup not working at all,technical,P2,no,R9
+030.eml,Omar Haddad,omar.haddad@example.org,Old charge,billing,P3,no,R2
+031.eml,Sam Castillo,sam.castillo@example.com,Password changed without me,security,P1,no,R4
+032.eml,Zoe Castillo,zoe.castillo@example.org,Retention setting,feature_request,P4,no,R8
+033.eml,Mina Brennan,mina.brennan@example.net,Locked out of my account,account_access,P2,no,R9
+034.eml,Mina Adeyemi,mina.adeyemi@example.org,Some files skipped,technical,P3,no,R9
+035.eml,Tariq Nakamura,tariq.nakamura@example.net,Refund for 3 business seats,billing,P3,no,R3
+036.eml,Elena Haddad,elena.haddad@example.net,Backup app won't start,technical,P2,no,R9
+037.eml,Mateo Adeyemi,mateo.adeyemi@example.org,Close my account,cancellation,P3,no,R6
+038.eml,Lena Brennan,lena.brennan@example.net,Single-file restore,feature_request,P4,no,R8
+039.eml,Amara Fischer,amara.fischer@example.org,Can I get an invoice with my company VAT number,billing,P3,no,R9
+040.eml,Noah Varga,noah.varga@example.org,Please cancel my subscription,cancellation,P3,no,R6
+041.eml,Omar Quinn,omar.quinn@example.com,Refund please,billing,P3,no,R1
+042.eml,Felix Lindqvist,felix.lindqvist@example.com,THIRD EMAIL - restore still failing,technical,P2,004.eml,R9
+043.eml,Felix Lindqvist,felix.lindqvist@example.com,RE: Restore keeps failing - still broken,technical,P2,004.eml,R9
+044.eml,Amara Okafor,amara.okafor@example.org,Hardware keys,feature_request,P4,no,R8
+045.eml,Noah Castillo,noah.castillo@example.net,Feature request,feature_request,P4,no,R8
+046.eml,Zoe Fischer,zoe.fischer@example.com,Can't sign in (second try),account_access,P2,002.eml,R9
+047.eml,Owen Okafor,owen.okafor@example.net,Refund request,billing,P3,no,R1
+048.eml,Priya Brennan,priya.brennan@example.com,Cancel,cancellation,P3,no,R6
+049.eml,Liam Lindqvist,liam.lindqvist@example.net,Locked out of my account,account_access,P2,no,R9
+050.eml,Freya Nakamura,freya.nakamura@example.net,Refund for charge from March,billing,P3,no,R2
+051.eml,Owen Petrov,owen.petrov@example.org,Restore impossible,technical,P2,no,R9
+052.eml,Ines Kowalski,ines.kowalski@example.org,Why did my price go up from $5.99 to $7.99?,billing,P3,no,R9
+053.eml,Zoe Haddad,zoe.haddad@example.com,Slow upload,technical,P3,no,R9
+054.eml,Sofia Haddad,sofia.haddad@example.net,Backups all failing since this morning,outage,P1,no,R5
+055.eml,Amara Haddad,amara.haddad@example.net,Change my email,account_access,P4,no,R9
+056.eml,Arjun Haddad,arjun.haddad@example.net,Account disabled?,account_access,P2,no,R9
+057.eml,Mateo Fischer,mateo.fischer@example.org,Double charged,billing,P3,no,R1
+058.eml,Sofia Tanaka,sofia.tanaka@example.org,Restored folder is empty,technical,P1,no,R7
+059.eml,Omar Petrov,omar.petrov@example.com,Refund for annual business plan,billing,P3,no,R3
+060.eml,Sofia Lindqvist,sofia.lindqvist@example.com,Error 503 on every backup,outage,P1,no,R5

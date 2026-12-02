@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111522">
+  <title>Sprite Stack — Pixel-art sports car</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="car.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand-mark" aria-hidden="true">
+        <i></i><i></i><i></i><i></i>
+      </div>
+      <div class="title-block">
+        <p class="eyebrow">Fake 3D · Canvas study 01</p>
+        <h1>Sprite Stack</h1>
+      </div>
+      <div class="model-spec" aria-label="Model dimensions">
+        <strong>24 × 43</strong>
+        <span>pixels · 15 layers</span>
+      </div>
+    </header>
+
+    <section class="workspace" aria-label="Interactive sprite stacking demo">
+      <div class="stage-card">
+        <div class="stage-bar">
+          <span class="live-label"><span class="live-dot"></span> Live stack</span>
+          <span class="angle-readout"><span id="angleValue">000</span><sup>°</sup></span>
+        </div>
+        <div class="canvas-shell" id="canvasShell">
+          <canvas id="view" width="720" height="560" tabindex="0"
+            aria-label="A blue pixel-art sports car on an asphalt road. Drag or use the left and right arrow keys to rotate it.">
+            Your browser needs Canvas 2D to show this demo.
+          </canvas>
+          <div class="drag-hint" id="dragHint" aria-hidden="true">
+            <span class="hint-arrows">↔</span> Drag to rotate
+          </div>
+        </div>
+        <div class="stage-footer">
+          <span>1994 Club Sport · voxel study</span>
+          <span id="scaleReadout">4× integer scale</span>
+        </div>
+      </div>
+
+      <aside class="control-panel" aria-label="Scene controls">
+        <div class="panel-heading">
+          <p class="eyebrow">Dashboard</p>
+          <h2>Make it turn</h2>
+        </div>
+
+        <button class="auto-button is-active" id="autoButton" type="button"
+          aria-pressed="true" title="Toggle automatic rotation (Space)">
+          <span class="button-icon" aria-hidden="true">
+            <span class="pause-icon"></span>
+          </span>
+          <span class="button-copy">
+            <strong>Auto-rotate</strong>
+            <small id="autoState">On · one revolution / 40 sec</small>
+          </span>
+          <span class="state-light" aria-hidden="true"></span>
+        </button>
+
+        <div class="control-group">
+          <div class="control-label">
+            <label for="tiltSlider">Camera tilt</label>
+            <output id="tiltValue" for="tiltSlider">75%</output>
+          </div>
+          <input id="tiltSlider" type="range" min="0.55" max="1" step="0.05" value="0.75"
+            aria-describedby="tiltHelp">
+          <div class="range-labels" aria-hidden="true">
+            <span>Low side view</span><span>Top down</span>
+          </div>
+          <p class="control-help" id="tiltHelp">Squashes every slice vertically, just like the article’s camera transform.</p>
+        </div>
+
+        <div class="control-group toggle-row">
+          <div>
+            <label for="explodeToggle">Explode layers</label>
+            <p class="control-help" id="explodeHelp">Spread the stack to 4 px per layer.</p>
+          </div>
+          <label class="switch">
+            <input id="explodeToggle" type="checkbox" aria-describedby="explodeHelp">
+            <span class="switch-track" aria-hidden="true"><span></span></span>
+          </label>
+        </div>
+
+        <button class="reset-button" id="resetButton" type="button" title="Reset the camera and rotation (R)">
+          <span aria-hidden="true">↺</span> Reset view
+        </button>
+
+        <section class="recipe" aria-labelledby="recipeTitle">
+          <div class="recipe-heading">
+            <h3 id="recipeTitle">The stack</h3>
+            <span id="spacingReadout">1 px apart</span>
+          </div>
+          <div class="layer-diagram" id="layerDiagram" aria-hidden="true"></div>
+          <dl class="recipe-stats">
+            <div><dt>Slices</dt><dd>15</dd></div>
+            <div><dt>Footprint</dt><dd>24 × 43</dd></div>
+            <div><dt>Parts</dt><dd>Body · glass · roof</dd></div>
+            <div><dt>Wheels</dt><dd>4 voxel tires</dd></div>
+          </dl>
+        </section>
+
+        <p class="key-help"><kbd>←</kbd><kbd>→</kbd> nudge &nbsp; <kbd>Space</kbd> pause &nbsp; <kbd>E</kbd> explode</p>
+      </aside>
+    </section>
+
+    <footer class="page-footer">
+      <p>One voxel model. Fifteen flat canvases. No WebGL, assets, or build step.</p>
+      <a href="https://www.spritecook.ai/blog/sprite-stacking-pixel-art" target="_blank" rel="noreferrer">Technique notes ↗</a>
+    </footer>
+  </main>
+</body>
+</html>

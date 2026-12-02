@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ember &amp; Oak — Small-batch coffee, delivered</title>
+  <meta name="description" content="Ember & Oak is a fictional specialty coffee subscription. Small-batch, single-origin coffee roasted to order and shipped to your door.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="nav" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Ember and Oak home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Ember <i>&amp;</i> Oak</span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn btn-small btn-ember nav-cta" href="#pricing">Get started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow" data-reveal>Roasted to order &middot; Ships free</p>
+          <h1 data-reveal>Coffee worth<br><em>slowing down</em> for.</h1>
+          <p class="hero-sub" data-reveal>Single-origin, small-batch beans from the world's most thoughtful farms &mdash; roasted the week they ship and delivered on your schedule.</p>
+          <div class="hero-actions" data-reveal>
+            <a class="btn btn-ember" href="#pricing">Find your roast</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <div class="hero-proof" data-reveal>
+            <div class="avatars" aria-hidden="true">
+              <span>MR</span><span>JT</span><span>PS</span><span>+</span>
+            </div>
+            <p><strong>4.9</strong> <span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><br>from 2,000+ happy morning people</p>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <div class="hero-art-inner">
+            <div class="glow"></div>
+            <div class="cup">
+              <div class="steam"><span></span><span></span><span></span></div>
+              <div class="cup-body"></div>
+              <div class="saucer"></div>
+            </div>
+            <div class="bag">
+              <div class="bag-label">
+                <span class="bag-monogram">E&amp;O</span>
+                <span class="bag-name">Ember &amp; Oak</span>
+                <span class="bag-origin">Huila &middot; Colombia</span>
+              </div>
+              <div class="bag-notes">Caramel &middot; Cocoa &middot; Orange</div>
+            </div>
+            <div class="roast-badge">Roasted<br>this week</div>
+            <span class="bean bean-1"></span>
+            <span class="bean bean-2"></span>
+            <span class="bean bean-3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Single origin</span><b>&#10022;</b><span>Small batch</span><b>&#10022;</b><span>Roasted to order</span><b>&#10022;</b><span>Free shipping</span><b>&#10022;</b><span>Direct trade</span><b>&#10022;</b>
+        <span>Single origin</span><b>&#10022;</b><span>Small batch</span><b>&#10022;</b><span>Roasted to order</span><b>&#10022;</b><span>Free shipping</span><b>&#10022;</b><span>Direct trade</span><b>&#10022;</b>
+      </div>
+    </div>
+
+    <section class="section" id="how">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">How it works</p>
+          <h2>From our roastery to your ritual</h2>
+          <p>No subscriptions to stale coffee. Just three easy steps between you and a noticeably better morning.</p>
+        </div>
+        <div class="steps" data-stagger>
+          <article class="step">
+            <div class="step-top"><span class="step-num">1</span><span class="step-icon" aria-hidden="true">&#9749;</span></div>
+            <h3>Find your flavor</h3>
+            <p>Take our 60-second taste quiz. Bright and fruity, rich and chocolatey, or somewhere in between &mdash; we match beans to your palate.</p>
+          </article>
+          <article class="step">
+            <div class="step-top"><span class="step-num">2</span><span class="step-icon" aria-hidden="true">&#128293;</span></div>
+            <h3>We roast, you relax</h3>
+            <p>Your coffee is roasted in small batches the week it ships &mdash; never warehoused &mdash; and sent free to your door on your schedule.</p>
+          </article>
+          <article class="step">
+            <div class="step-top"><span class="step-num">3</span><span class="step-icon" aria-hidden="true">&#9749;</span></div>
+            <h3>Brew something great</h3>
+            <p>Whole bean or ground your way, with a tasting card and brew guide in every box. Pause, skip, or swap anytime &mdash; no strings attached.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section pricing" id="pricing">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Pricing</p>
+          <h2>A plan for every kind of morning</h2>
+          <p>Every plan ships free, arrives freshly roasted, and bends around your life &mdash; not the other way around.</p>
+          <div class="billing-toggle" role="group" aria-label="Billing period">
+            <button class="toggle-btn active" data-billing="monthly" aria-pressed="true">Monthly</button>
+            <button class="toggle-btn" data-billing="yearly" aria-pressed="false">Yearly <span class="save-pill">2 months free</span></button>
+          </div>
+        </div>
+
+        <div class="plans" data-stagger>
+          <article class="plan">
+            <h3>The Taster</h3>
+            <p class="plan-desc">A monthly passport to a new origin.</p>
+            <p class="price"><span class="currency">$</span><span class="amount" data-monthly="15" data-yearly="144">15</span><span class="per">/mo</span></p>
+            <p class="price-note">One 12oz bag, delivered monthly.</p>
+            <ul class="features">
+              <li>Rotating single origins</li>
+              <li>Whole bean or ground</li>
+              <li>Tasting notes &amp; brew guide</li>
+              <li>Free shipping, always</li>
+            </ul>
+            <a class="btn btn-outline plan-btn" href="#cta" data-plan="The Taster">Choose Taster</a>
+          </article>
+
+          <article class="plan plan-featured">
+            <span class="popular-pill">Most popular</span>
+            <h3>The Ritual</h3>
+            <p class="plan-desc">Your everyday coffee, dialed in.</p>
+            <p class="price"><span class="currency">$</span><span class="amount" data-monthly="28" data-yearly="269">28</span><span class="per">/mo</span></p>
+            <p class="price-note">Two 12oz bags, delivered monthly.</p>
+            <ul class="features">
+              <li>Pick your roast &amp; grind</li>
+              <li>Early access to limited lots</li>
+              <li>Flexible weekly or biweekly shipping</li>
+              <li>Pause or skip anytime</li>
+            </ul>
+            <a class="btn btn-ember plan-btn" href="#cta" data-plan="The Ritual">Choose Ritual</a>
+          </article>
+
+          <article class="plan">
+            <h3>The Reserve</h3>
+            <p class="plan-desc">For households that run on coffee.</p>
+            <p class="price"><span class="currency">$</span><span class="amount" data-monthly="52" data-yearly="499">52</span><span class="per">/mo</span></p>
+            <p class="price-note">Four 12oz bags, delivered monthly.</p>
+            <ul class="features">
+              <li>Rare micro-lots &amp; signature blends</li>
+              <li>Priority roast-day dispatch</li>
+              <li>Quarterly cupping kit included</li>
+              <li>Dedicated roast concierge</li>
+            </ul>
+            <a class="btn btn-outline plan-btn" href="#cta" data-plan="The Reserve">Choose Reserve</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section reviews" id="reviews">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Kind words</p>
+          <h2>Loved at first sip</h2>
+          <p>Real rituals from fictional subscribers who finally look forward to their alarm.</p>
+        </div>
+        <div class="review-grid" data-stagger>
+          <figure class="review">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>The Huila was a revelation &mdash; I tasted the orange note before I even read the card. My pour-over game has never been happier.</blockquote>
+            <figcaption><span class="avatar">MR</span><span><strong>Maya R.</strong><small>Portland, OR</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>I paused for a two-week trip in about ten seconds, then un-paused from the airport. It fits my life instead of the other way around.</blockquote>
+            <figcaption><span class="avatar">JT</span><span><strong>Jordan T.</strong><small>Austin, TX</small></span></figcaption>
+          </figure>
+          <figure class="review">
+            <span class="quote-mark" aria-hidden="true">&ldquo;</span>
+            <div class="stars" aria-label="5 out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote>The Reserve micro-lot made our whole office go quiet for a full minute. Worth every penny &mdash; the cupping kit is a lovely bonus.</blockquote>
+            <figcaption><span class="avatar">PS</span><span><strong>Priya S.</strong><small>Chicago, IL</small></span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq">
+      <div class="container faq-grid">
+        <div class="section-head faq-head" data-reveal>
+          <p class="eyebrow">FAQ</p>
+          <h2>Questions, meet answers</h2>
+          <p>Everything you need to know before your first box lands. Still curious? Write us at <a href="mailto:hello@emberandoak.example">hello@emberandoak.example</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>How often will my coffee arrive?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>That's entirely up to you. Choose weekly, biweekly, or monthly delivery at checkout, then change it, skip a shipment, or pause whenever you like from your account.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Can I choose my roast and grind?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Yes. Ritual and Reserve members pick a roast profile and grind &mdash; whole bean, filter, French press, or espresso &mdash; and can change it for any upcoming shipment.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>How fresh is the coffee, really?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Every bag is roasted within days of leaving our roastery and stamped with its roast date. Most subscribers brew their first cup within a week of roasting &mdash; peak flavor territory.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Where do you ship, and what does it cost?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>We ship free to all 50 US states. International shipping to Canada and the UK is available at a flat rate calculated at checkout. This is a fictional roastery, so no actual coffee will arrive &mdash; sadly.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>What if I don't love a coffee?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Tell us within 14 days and we'll credit your next box or swap in a different origin on us. Our goal is a coffee you look forward to, not one you tolerate.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Can I cancel at any time?</span><span class="faq-icon" aria-hidden="true"></span></button>
+            <div class="faq-a"><p>Absolutely. There are no contracts or cancellation fees. Pause for a month, skip a shipment, or cancel in two clicks &mdash; your subscription, your rules.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta-section" id="cta">
+      <div class="container">
+        <div class="cta-card" data-reveal>
+          <p class="eyebrow">Your morning called</p>
+          <h2>Better coffee is one box away.</h2>
+          <p>Pick a plan, tell us what you love, and let us handle the rest. Your future well-caffeinated self says thanks.</p>
+          <a class="btn btn-ember btn-large" href="#pricing" id="cta-button">Start my subscription</a>
+          <p class="cta-note">Free shipping &middot; Pause anytime &middot; No commitment</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Ember <i>&amp;</i> Oak</span></a>
+        <p>Small-batch coffee, roasted with patience and shipped with care. A fictional roastery with very real standards.</p>
+        <form class="newsletter" id="newsletter">
+          <label for="email">Notes from the roastery</label>
+          <div class="newsletter-row">
+            <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            <button class="btn btn-ember" type="submit">Join</button>
+          </div>
+          <p class="form-note" id="form-note">One thoughtful email a month. No spam, ever.</p>
+        </form>
+      </div>
+      <div class="footer-col">
+        <h3>Shop</h3>
+        <a href="#pricing">Subscription plans</a>
+        <a href="#pricing">Gift cards</a>
+        <a href="#pricing">Brew gear</a>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <a href="#how">Our story</a>
+        <a href="#how">Sourcing</a>
+        <a href="#reviews">Journal</a>
+      </div>
+      <div class="footer-col">
+        <h3>Help</h3>
+        <a href="#faq">FAQ</a>
+        <a href="mailto:hello@emberandoak.example">Contact</a>
+        <a href="#faq">Shipping &amp; returns</a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year"></span> Ember &amp; Oak Coffee Roasters. Fictional site, real good taste.</p>
+      <a href="#top" class="back-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>

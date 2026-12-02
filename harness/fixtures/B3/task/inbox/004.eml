@@ -1,0 +1,9 @@
+From: Felix Lindqvist <felix.lindqvist@example.com>
+To: support@kestrel-backup.example
+Subject: Restore keeps failing
+Date: Sat, 28 Nov 2026 10:25:00 +0000
+Message-ID: <5291c9d5a1a08329@example.mail>
+Content-Type: text/plain; charset=utf-8
+
+Hi, restoring my Documents folder fails at 40% every time with "checksum error". I need these files
+                for Monday. Felix

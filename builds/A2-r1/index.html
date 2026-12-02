@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Axiom GPU cloud operations dashboard — interactive sample data generated locally in your browser." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <title>Axiom — GPU Cloud Overview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;450;500;550;600;650;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("axiom-theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (_) {}
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-noise" aria-hidden="true"></div>
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z" stroke="currentColor" stroke-width="2" />
+            <path d="m10 20 6-10 6 10-6-3-6 3Z" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <strong>axiom</strong>
+          <span>GPU CLOUD</span>
+        </div>
+        <button class="icon-button sidebar-close" id="sidebarClose" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="workspace-switcher">
+        <span class="workspace-icon">P</span>
+        <span class="workspace-copy"><strong>Production</strong><small>Axiom Labs</small></span>
+        <span class="environment-dot" title="Operational"></span>
+      </div>
+
+      <nav class="nav-groups">
+        <div class="nav-group">
+          <p class="nav-label">Workspace</p>
+          <a class="nav-link active" href="#overview" data-section="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="7" rx="2" /><rect x="13.5" y="3.5" width="7" height="7" rx="2" /><rect x="3.5" y="13.5" width="7" height="7" rx="2" /><rect x="13.5" y="13.5" width="7" height="7" rx="2" /></svg>
+            <span>Overview</span>
+          </a>
+          <a class="nav-link" href="#deployments" data-section="deployments">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" /><path d="m4.5 7.7L12 12l7.5-4.3M12 12v8.5M8 5.3l8 4.5" /></svg>
+            <span>Deployments</span>
+            <span class="nav-count" id="navDeploymentCount">24</span>
+          </a>
+        </div>
+        <div class="nav-group">
+          <p class="nav-label">Analytics</p>
+          <a class="nav-link" href="#utilization" data-section="utilization">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18V9M10 18V5M16 18v-6M22 18V3" /><path d="M2.5 21.5h20" /></svg>
+            <span>GPU utilization</span>
+          </a>
+          <a class="nav-link" href="#spend" data-section="spend">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="15" rx="3" /><path d="M3 10h18M16 15h2" /></svg>
+            <span>Spend</span>
+          </a>
+          <a class="nav-link" href="#models" data-section="models">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M18.4 5.6l-2.8 2.8M8.4 15.6l-2.8 2.8" /><circle cx="12" cy="12" r="4" /></svg>
+            <span>Models</span>
+          </a>
+        </div>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="status-card">
+          <div class="status-card-top"><span class="status-pulse"></span><strong>All systems normal</strong></div>
+          <p>Sample cluster · 4 regions</p>
+          <div class="uptime-row"><span>Uptime</span><strong>99.99%</strong></div>
+          <div class="uptime-track"><span></span></div>
+        </div>
+        <div class="sidebar-user">
+          <span class="avatar">AK</span>
+          <span><strong>Alex Kim</strong><small>Platform admin</small></span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6" /></svg>
+        </div>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation"></button>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="mobileMenu" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+          <a class="mobile-brand" href="#overview" aria-label="Axiom overview">
+            <span class="brand-mark small"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3.5 27.5 10v12L16 28.5 4.5 22V10L16 3.5Z" stroke="currentColor" stroke-width="2" /><path d="m10 20 6-10 6 10-6-3-6 3Z" fill="currentColor" /></svg></span>
+            <strong>axiom</strong>
+          </a>
+          <div class="breadcrumb"><span>Axiom Labs</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m9 6 6 6-6 6" /></svg><strong>Overview</strong></div>
+        </div>
+        <div class="topbar-right">
+          <span class="sample-badge"><span></span>Sample data</span>
+          <span class="topbar-divider"></span>
+          <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch to light mode" title="Switch color theme">
+            <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z" /></svg>
+            <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" /></svg>
+          </button>
+          <span class="topbar-avatar">AK</span>
+        </div>
+      </header>
+
+      <div class="content" id="overview">
+        <section class="page-heading" aria-labelledby="pageTitle">
+          <div>
+            <div class="eyebrow"><span class="live-dot"></span>Operations overview</div>
+            <h1 id="pageTitle">Good morning, Alex</h1>
+            <p>Here’s what’s happening across your GPU infrastructure.</p>
+          </div>
+          <div class="generated-note">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 11a8 8 0 1 0-2.35 5.65" /><path d="M20 5v6h-6" /></svg>
+            <span>Generated in browser<small id="lastUpdated">Updated just now</small></span>
+          </div>
+        </section>
+
+        <section class="filter-bar" aria-label="Dashboard date range">
+          <div class="date-fields">
+            <span class="filter-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="16" rx="3" /><path d="M8 3v4M16 3v4M3 10h18" /></svg></span>
+            <label><span>From</span><input type="date" id="startDate" /></label>
+            <svg class="date-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 12h14m-5-5 5 5-5 5" /></svg>
+            <label><span>To</span><input type="date" id="endDate" /></label>
+          </div>
+          <div class="preset-group" role="group" aria-label="Date range presets">
+            <button type="button" data-days="7">7D</button>
+            <button type="button" data-days="30" class="active">30D</button>
+            <button type="button" data-days="90">90D</button>
+          </div>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon violet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" /><path d="m4.5 7.7L12 12l7.5-4.3M12 12v8.5" /></svg></span><span class="kpi-delta good" id="podsDelta">—</span></div>
+            <p>Active pods</p>
+            <div class="kpi-value-row"><strong id="activePods">—</strong><span id="podCapacity">of — capacity</span></div>
+            <div class="kpi-bottom"><span>vs. previous period</span><svg class="sparkline" id="podsSpark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="5" width="14" height="14" rx="3" /><path d="M9 1.8v3.4M15 1.8v3.4M9 18.8v3.4M15 18.8v3.4M1.8 9h3.4M1.8 15h3.4M18.8 9h3.4M18.8 15h3.4" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg></span><span class="kpi-delta good" id="utilizationDelta">—</span></div>
+            <p>GPU utilization</p>
+            <div class="kpi-value-row"><strong id="gpuUtilization">—</strong><span>fleet average</span></div>
+            <div class="kpi-bottom"><span>vs. previous period</span><svg class="sparkline" id="utilizationSpark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon blue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9" /><path d="M12 7v10M15.5 9.2c-.7-.8-2-1.2-3.6-1.2-2 0-3.2 1-3.2 2.5 0 3.8 6.8 1.6 6.8 5.3 0 1.5-1.3 2.6-3.4 2.6-1.7 0-3.3-.6-4.1-1.6" /></svg></span><span class="kpi-delta good" id="dailySpendDelta">—</span></div>
+            <p>Spend per day</p>
+            <div class="kpi-value-row"><strong id="dailySpend">—</strong><span>daily average</span></div>
+            <div class="kpi-bottom"><span>vs. previous period</span><svg class="sparkline" id="spendSpark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          </article>
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon amber"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" /><path d="M2 19.5h21" /></svg></span><span class="kpi-delta good" id="totalSpendDelta">—</span></div>
+            <p>Total spend</p>
+            <div class="kpi-value-row"><strong id="totalSpend">—</strong><span id="rangeDayCount">— days</span></div>
+            <div class="kpi-bottom"><span>vs. previous period</span><svg class="sparkline" id="totalSpark" viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid" aria-label="Infrastructure analytics">
+          <article class="panel utilization-panel" id="utilization">
+            <div class="panel-header">
+              <div><div class="panel-title-row"><h2>GPU utilization</h2><span class="soft-badge" id="utilizationAverage">—</span></div><p>Compute usage across your active fleet</p></div>
+              <label class="select-wrap"><span class="sr-only">Filter GPU type</span><select id="gpuFilter"><option value="all">All GPU types</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg></label>
+            </div>
+            <div class="chart-meta"><span><i class="legend-line current"></i>Current period</span><span><i class="legend-line previous"></i>Previous period</span><span class="chart-meta-note" id="utilizationNote">Daily average</span></div>
+            <div class="chart-container utilization-chart"><canvas id="utilizationChart" aria-label="GPU utilization line chart with daily tooltips" role="img"></canvas></div>
+          </article>
+
+          <article class="panel spend-panel" id="spend">
+            <div class="panel-header">
+              <div><div class="panel-title-row"><h2>Spend per day</h2><span class="soft-badge" id="spendPanelDelta">—</span></div><p>Daily infrastructure cost by GPU</p></div>
+              <span class="panel-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 19V9M10 19V5M16 19v-7M22 19V3" /></svg></span>
+            </div>
+            <div class="spend-summary"><strong id="spendPanelAverage">—</strong><span>avg. per day</span></div>
+            <div class="chart-container spend-chart"><canvas id="spendChart" aria-label="Daily spend stacked bar chart with tooltips" role="img"></canvas></div>
+            <div class="spend-legend" id="spendLegend"></div>
+          </article>
+
+          <article class="panel models-panel" id="models">
+            <div class="panel-header">
+              <div><h2>Top models</h2><p>Most used models across deployments</p></div>
+              <div class="segmented-control" role="group" aria-label="Model usage metric">
+                <button type="button" class="active" data-metric="hours">GPU hours</button>
+                <button type="button" data-metric="requests">Requests</button>
+              </div>
+            </div>
+            <div class="models-summary"><strong id="modelTotal">—</strong><span id="modelTotalLabel">GPU hours in selected period</span></div>
+            <div class="chart-container models-chart"><canvas id="modelsChart" aria-label="Top models horizontal bar chart with tooltips" role="img"></canvas></div>
+          </article>
+
+          <article class="panel cost-panel">
+            <div class="panel-header">
+              <div><h2>Cost breakdown</h2><p>Spend distribution by GPU type</p></div>
+              <span class="soft-badge">USD</span>
+            </div>
+            <div class="cost-content">
+              <div class="donut-wrap">
+                <canvas id="costChart" aria-label="Cost breakdown doughnut chart with tooltips" role="img"></canvas>
+                <div class="donut-center"><strong id="costTotal">—</strong><span>Total spend</span></div>
+              </div>
+              <div class="cost-legend" id="costLegend"></div>
+            </div>
+            <div class="cost-footer"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3.5 21 19H3l9-15.5Z" /><path d="M12 9v4M12 16.5v.1" /></svg>On-demand compute</span><strong id="costFooterNote">—</strong></div>
+          </article>
+
+          <article class="panel deployments-panel" id="deployments">
+            <div class="panel-header deployments-header">
+              <div><div class="panel-title-row"><h2>Recent deployments</h2><span class="count-badge" id="deploymentCount">—</span></div><p>Latest workloads launched in this workspace</p></div>
+              <div class="table-actions">
+                <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 5 5" /></svg><span class="sr-only">Search deployments</span><input type="search" id="deploymentSearch" placeholder="Search deployments" autocomplete="off" /></label>
+                <label class="select-wrap status-select"><span class="sr-only">Filter deployment status</span><select id="statusFilter"><option value="all">All statuses</option><option value="Running">Running</option><option value="Deploying">Deploying</option><option value="Stopped">Stopped</option><option value="Failed">Failed</option></select><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m7 10 5 5 5-5" /></svg></label>
+                <button class="export-button" id="exportButton" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4" /></svg><span>Export</span></button>
+              </div>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead><tr><th scope="col">Deployment</th><th scope="col">Model</th><th scope="col">Compute</th><th scope="col">Region</th><th scope="col">Status</th><th scope="col">Started</th><th scope="col" class="numeric">Cost</th></tr></thead>
+                <tbody id="deploymentRows"></tbody>
+              </table>
+              <div class="empty-state" id="emptyState" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7.5 12 3l8 4.5v9L12 21l-8-4.5v-9Z" /><path d="m4.5 7.7L12 12l7.5-4.3M12 12v8.5" /></svg><strong>No deployments found</strong><span>Try adjusting the date range or filters.</span></div>
+            </div>
+            <div class="table-footer"><span id="tableSummary">—</span><button id="viewAllButton" type="button">View all deployments<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 6 6 6-6 6" /></svg></button></div>
+          </article>
+        </section>
+
+        <footer class="page-footer"><span><i class="footer-mark"></i>Axiom Cloud · Fictional operations workspace</span><span>All metrics are randomly generated sample data · No live infrastructure</span></footer>
+      </div>
+    </main>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1000" viewBox="0 0 1400 1000" role="img" aria-labelledby="title desc">
+  <title id="title">The Light That Keeps — a six-panel lighthouse keeper's tale</title>
+  <desc id="desc">A hand-drawn comic about a lighthouse keeper who discovers that his lamp keeps a vast sea creature asleep. Six panels with a navy, teal, amber, and cream palette.</desc>
+
+  <defs>
+    <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff3bd" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#ffd166" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="seaGradient" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#17495a"/>
+      <stop offset="100%" stop-color="#081d31"/>
+    </linearGradient>
+    <linearGradient id="beamGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffe8a3" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffe8a3" stop-opacity="0.06"/>
+    </linearGradient>
+    <pattern id="wavePattern" width="90" height="30" patternUnits="userSpaceOnUse">
+      <path d="M3 10 Q12 3 21 10 T39 10 M48 21 Q57 14 66 21 T84 21" fill="none" stroke="#77a8ad" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    </pattern>
+    <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+
+    <clipPath id="clip1"><rect x="40" y="80" width="424" height="390" rx="8"/></clipPath>
+    <clipPath id="clip2"><rect x="488" y="80" width="424" height="390" rx="8"/></clipPath>
+    <clipPath id="clip3"><rect x="936" y="80" width="424" height="390" rx="8"/></clipPath>
+    <clipPath id="clip4"><rect x="40" y="500" width="424" height="390" rx="8"/></clipPath>
+    <clipPath id="clip5"><rect x="488" y="500" width="424" height="390" rx="8"/></clipPath>
+    <clipPath id="clip6"><rect x="936" y="500" width="424" height="390" rx="8"/></clipPath>
+  </defs>
+
+  <style>
+    .panel-bg { fill: #10273a; }
+    .frame { fill: none; stroke: #d8cbb2; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .ink { stroke: #091521; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+    .fine { fill: none; stroke: #d8cbb2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .word { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; fill: #f4e9d8; }
+    .caption { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; fill: #182636; font-size: 18px; font-weight: 600; }
+    .speech { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; fill: #182636; font-size: 18px; font-weight: 600; }
+    .num { font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive; fill: #10273a; font-size: 17px; font-weight: 800; text-anchor: middle; }
+    .coat { fill: #d97b3f; stroke: #091521; stroke-width: 3; stroke-linejoin: round; }
+    .skin { fill: #e8b08a; stroke: #091521; stroke-width: 3; stroke-linejoin: round; }
+    .cap { fill: #183246; stroke: #091521; stroke-width: 3; stroke-linejoin: round; }
+    .beard { fill: #5a3b2e; stroke: #091521; stroke-width: 3; stroke-linejoin: round; }
+  </style>
+
+  <!-- Night-paper background and title -->
+  <rect width="1400" height="1000" fill="#081421"/>
+  <path d="M40 70 H1360" stroke="#d8cbb2" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+  <text x="44" y="48" class="word" font-size="30" font-weight="800" letter-spacing="3">THE LIGHT THAT KEEPS</text>
+  <text x="724" y="46" class="word" font-size="17" style="fill:#e0a55d" transform="rotate(-2 724 46)">a lighthouse keeper's tale</text>
+  <path d="M1135 54 Q1210 43 1354 54" fill="none" stroke="#e0a55d" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- PANEL 1: worm's-eye establishing shot -->
+  <g clip-path="url(#clip1)">
+    <rect class="panel-bg" x="40" y="80" width="424" height="390"/>
+    <circle cx="393" cy="140" r="28" fill="#f4e9d8" opacity="0.9"/>
+    <circle cx="403" cy="132" r="27" fill="#10273a"/>
+    <g fill="#f4e9d8" opacity="0.75">
+      <circle cx="84" cy="126" r="1.8"/><circle cx="151" cy="160" r="1.5"/>
+      <circle cx="242" cy="116" r="1.8"/><circle cx="330" cy="176" r="1.4"/>
+      <circle cx="421" cy="211" r="1.6"/><circle cx="101" cy="242" r="1.3"/>
+    </g>
+    <path d="M52 217 Q127 202 194 214 M280 234 Q351 219 447 232" class="fine" opacity="0.28"/>
+    <!-- Cliff, tilted upward for a low camera -->
+    <path d="M26 477 L477 477 L466 393 Q408 375 365 337 Q322 302 286 313 Q246 327 217 372 Q179 425 115 422 Q68 420 26 443 Z" fill="#172331" stroke="#091521" stroke-width="4"/>
+    <path d="M79 431 L123 398 L160 429 M211 385 L248 342 L279 376 M348 366 L388 339 L425 382" fill="none" stroke="#314151" stroke-width="3" stroke-linecap="round"/>
+    <!-- Lighthouse seen from below -->
+    <path d="M274 342 L287 158 L359 158 L382 342 Z" fill="#e8ddc7" stroke="#091521" stroke-width="4"/>
+    <path d="M284 283 L373 283 L378 315 L279 315 Z" fill="#b84f42"/>
+    <path d="M287 199 L362 199 L366 225 L285 225 Z" fill="#b84f42"/>
+    <path d="M292 177 L355 177" stroke="#6d5848" stroke-width="3"/>
+    <path d="M301 180 L298 270 M348 178 L353 273" stroke="#8b7a65" stroke-width="2" opacity="0.65"/>
+    <!-- Lantern room -->
+    <path d="M281 158 L287 123 L357 123 L364 158 Z" fill="#183246" stroke="#091521" stroke-width="4"/>
+    <path d="M296 149 L300 129 L320 129 L320 151 Z M326 150 L326 129 L349 129 L353 150 Z" fill="#ffd166"/>
+    <path d="M275 123 L322 94 L369 123 Z" fill="#b84f42" stroke="#091521" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M322 95 L322 75" stroke="#d8cbb2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M322 77 L338 84 L322 89 Z" fill="#d97b3f"/>
+    <ellipse cx="322" cy="136" rx="72" ry="38" fill="url(#lampGlow)" opacity="0.55"/>
+    <!-- Spiral stair and tiny keeper -->
+    <path d="M278 331 Q330 306 379 329 M270 303 Q322 280 368 298" fill="none" stroke="#384b57" stroke-width="5"/>
+    <path d="M276 341 L273 359 M373 339 L377 357" stroke="#384b57" stroke-width="4"/>
+    <path d="M316 342 L329 342 L332 320 L313 320 Z" fill="#183246" stroke="#091521" stroke-width="3"/>
+    <g transform="translate(318 298) scale(.55)">
+      <path d="M-13 31 Q-16 8 -7 -3 L8 -3 Q17 10 14 32 Z" class="coat"/>
+      <circle cx="1" cy="-12" r="11" class="skin"/>
+      <path d="M-12 -17 Q0 -31 14 -18 L15 -12 L-13 -10 Z" class="cap"/>
+      <path d="M-11 -11 Q2 -3 13 -11 Q10 3 1 3 Q-8 2 -11 -11" class="beard"/>
+      <path d="M-7 33 L-8 47 M8 33 L9 47" stroke="#091521" stroke-width="6" stroke-linecap="round"/>
+      <path d="M9 6 L22 -5" stroke="#e8b08a" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="24" cy="-8" r="4" fill="#ffd166"/>
+    </g>
+    <!-- Caption -->
+    <path d="M59 102 L255 98 L260 190 L55 194 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3" transform="rotate(-1 158 140)"/>
+    <text x="72" y="127" class="caption" transform="rotate(-1 158 140)">
+      <tspan x="72" dy="0">Every evening,</tspan>
+      <tspan x="72" dy="24">I climbed to light</tspan>
+      <tspan x="72" dy="24">the lamp.</tspan>
+    </text>
+  </g>
+  <path d="M43 83 Q245 76 460 83 Q466 270 461 466 Q254 473 43 466 Q37 275 43 83 Z" class="frame"/>
+  <circle cx="61" cy="101" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="61" y="107" class="num">1</text>
+
+  <!-- PANEL 2: lamp-side close-up -->
+  <g clip-path="url(#clip2)">
+    <rect x="488" y="80" width="424" height="390" fill="#142231"/>
+    <ellipse cx="700" cy="272" rx="190" ry="176" fill="url(#lampGlow)"/>
+    <path d="M488 418 Q604 391 716 421 T912 409 L912 470 L488 470 Z" fill="#0b1826"/>
+    <!-- Fresnel lens, large in foreground -->
+    <ellipse cx="677" cy="279" rx="92" ry="126" fill="#ffd166" opacity="0.18" stroke="#f4d58a" stroke-width="5"/>
+    <ellipse cx="677" cy="279" rx="66" ry="116" fill="none" stroke="#ffe8a3" stroke-width="4" opacity="0.85"/>
+    <ellipse cx="677" cy="279" rx="39" ry="106" fill="none" stroke="#ffe8a3" stroke-width="3" opacity="0.7"/>
+    <path d="M588 234 Q677 212 766 234 M584 279 Q677 257 770 279 M590 327 Q677 306 764 327" fill="none" stroke="#ffe8a3" stroke-width="3" opacity="0.72"/>
+    <path d="M677 151 L677 408 M625 164 L625 394 M729 164 L729 394" stroke="#d6a84e" stroke-width="3" opacity="0.65"/>
+    <path d="M621 148 Q677 126 733 148 L742 161 L612 161 Z" fill="#263b49" stroke="#091521" stroke-width="4"/>
+    <path d="M616 403 Q677 422 739 403 L728 428 L626 428 Z" fill="#263b49" stroke="#091521" stroke-width="4"/>
+    <!-- Flame and wick -->
+    <path d="M677 301 Q649 273 675 232 Q707 269 696 301 Q687 317 677 301 Z" fill="#fff3bd" stroke="#d97b3f" stroke-width="3"/>
+    <path d="M677 293 Q665 277 677 258 Q691 278 687 294 Z" fill="#e07b39"/>
+    <path d="M675 319 L675 351" stroke="#3a2b25" stroke-width="7" stroke-linecap="round"/>
+    <!-- Keeper's profile entering from right -->
+    <path d="M901 412 Q867 371 840 335 L794 354 Q812 406 824 470 Z" class="coat"/>
+    <path d="M821 341 Q795 304 803 254 Q810 213 851 206 Q894 201 913 234 L912 327 Q886 350 851 350 Z" class="skin"/>
+    <!-- Cap -->
+    <path d="M799 245 Q797 193 846 179 Q893 172 918 208 L921 228 L805 230 Z" class="cap"/>
+    <path d="M805 227 Q857 215 924 230 L926 244 Q860 235 803 246 Z" fill="#d8cbb2" stroke="#091521" stroke-width="3"/>
+    <path d="M843 184 Q854 176 867 183" fill="none" stroke="#d8cbb2" stroke-width="3" stroke-linecap="round"/>
+    <!-- Nose, eye, beard -->
+    <path d="M805 253 Q785 271 806 281 L817 281" class="skin"/>
+    <path d="M822 255 Q833 247 843 255" fill="none" stroke="#091521" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="833" cy="257" r="3.5" fill="#091521"/>
+    <path d="M810 291 Q811 338 852 355 Q897 351 911 309 Q894 330 870 314 Q844 331 822 313 Q813 305 810 291 Z" class="beard"/>
+    <path d="M828 303 Q851 315 878 301" fill="none" stroke="#2d201d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M865 278 Q878 283 889 274" fill="none" stroke="#9c664f" stroke-width="2" stroke-linecap="round"/>
+    <!-- Arm and hand holding match -->
+    <path d="M846 365 Q799 367 760 334 L744 353 Q776 409 833 417 Z" class="coat"/>
+    <path d="M757 339 Q738 326 721 337 Q710 350 724 361 L748 371 Z" class="skin"/>
+    <path d="M726 339 L699 303" stroke="#d8cbb2" stroke-width="5" stroke-linecap="round"/>
+    <path d="M699 303 Q687 289 700 278 Q713 293 707 306 Z" fill="#d95d4e"/>
+    <path d="M700 281 Q717 255 703 241" fill="none" stroke="#ffd166" stroke-width="3" stroke-linecap="round" opacity="0.75"/>
+    <!-- Speech bubble -->
+    <path d="M514 105 Q514 94 528 93 L678 93 Q692 94 692 108 L692 153 Q691 166 677 166 L620 166 L642 190 L604 166 L528 166 Q514 165 514 152 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3"/>
+    <text x="534" y="128" class="speech">Easy, old friend.</text>
+    <text x="539" y="151" class="speech" font-size="14">Same as always.</text>
+  </g>
+  <path d="M491 83 Q705 77 908 84 Q914 269 908 466 Q702 472 491 466 Q485 278 491 83 Z" class="frame"/>
+  <circle cx="509" cy="101" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="509" y="107" class="num">2</text>
+
+  <!-- PANEL 3: bird's-eye view -->
+  <g clip-path="url(#clip3)">
+    <rect x="936" y="80" width="424" height="390" fill="url(#seaGradient)"/>
+    <rect x="936" y="80" width="424" height="390" fill="url(#wavePattern)"/>
+    <!-- Sweeping beam from above -->
+    <path d="M1004 346 L1368 168 Q1391 269 1353 388 L1004 375 Z" fill="url(#beamGradient)" opacity="0.72"/>
+    <path d="M1006 349 Q1182 256 1368 168 M1005 372 Q1194 346 1353 388" fill="none" stroke="#ffe8a3" stroke-width="2" stroke-dasharray="9 10" opacity="0.55"/>
+    <!-- Tiny island -->
+    <path d="M962 390 Q980 344 1030 339 Q1070 342 1077 382 Q1063 425 1014 431 Q970 425 962 390 Z" fill="#263b42" stroke="#091521" stroke-width="4"/>
+    <path d="M975 394 Q1006 413 1058 397 M987 363 Q1015 348 1044 360" fill="none" stroke="#52645b" stroke-width="3" stroke-linecap="round"/>
+    <!-- Lighthouse from above -->
+    <path d="M991 382 L997 342 L1021 342 L1029 384 Z" fill="#e8ddc7" stroke="#091521" stroke-width="3"/>
+    <path d="M995 363 L1025 363 L1027 374 L993 374 Z" fill="#b84f42"/>
+    <rect x="992" y="329" width="35" height="18" rx="3" fill="#183246" stroke="#091521" stroke-width="3"/>
+    <path d="M987 330 L1010 310 L1033 330 Z" fill="#b84f42" stroke="#091521" stroke-width="3"/>
+    <circle cx="1010" cy="338" r="7" fill="#fff3bd"/>
+    <circle cx="1010" cy="338" r="17" fill="#ffd166" opacity="0.32" filter="url(#softBlur)"/>
+    <!-- Keeper as a tiny amber mark in the lamp -->
+    <circle cx="1020" cy="337" r="3.5" fill="#d97b3f"/>
+    <!-- Something immense below the water, only contours -->
+    <path d="M1095 437 Q1175 381 1268 423 Q1337 455 1301 379 Q1278 331 1229 347 Q1179 363 1192 410 Q1201 444 1242 438" fill="none" stroke="#061525" stroke-width="23" stroke-linecap="round" opacity="0.55"/>
+    <path d="M1095 437 Q1175 381 1268 423 Q1337 455 1301 379 Q1278 331 1229 347" fill="none" stroke="#4f8188" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 13" opacity="0.6"/>
+    <path d="M1130 118 Q1170 99 1210 117 T1290 117 M1081 451 Q1101 438 1121 451" fill="none" stroke="#9bc2c2" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <!-- Caption -->
+    <path d="M1090 97 L1336 102 L1332 172 L1086 168 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3" transform="rotate(1 1211 135)"/>
+    <text x="1107" y="126" class="caption" transform="rotate(1 1211 135)">
+      <tspan x="1107" dy="0">The beam swept</tspan>
+      <tspan x="1107" dy="25">the bay till dawn.</tspan>
+    </text>
+  </g>
+  <path d="M939 83 Q1147 77 1356 84 Q1362 268 1356 466 Q1151 472 939 466 Q933 275 939 83 Z" class="frame"/>
+  <circle cx="957" cy="101" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="957" y="107" class="num">3</text>
+
+  <!-- PANEL 4: over-the-shoulder discovery -->
+  <g clip-path="url(#clip4)">
+    <rect x="40" y="500" width="424" height="390" fill="#132c3e"/>
+    <path d="M40 655 Q160 637 278 653 T464 646 L464 890 L40 890 Z" fill="url(#seaGradient)"/>
+    <path d="M40 655 Q160 637 278 653 T464 646" fill="none" stroke="#8ab0b3" stroke-width="3" opacity="0.65"/>
+    <rect x="40" y="661" width="424" height="229" fill="url(#wavePattern)" opacity="0.55"/>
+    <!-- Fog lifting in ribbons -->
+    <path d="M233 562 Q306 536 377 555 T470 548 M259 590 Q332 568 406 586" fill="none" stroke="#b8cdca" stroke-width="8" stroke-linecap="round" opacity="0.22"/>
+    <!-- Giant closed eye under the surface -->
+    <path d="M248 738 Q328 682 416 733 Q330 782 248 738 Z" fill="#0a1b2b" stroke="#5f8f91" stroke-width="4" opacity="0.9"/>
+    <path d="M260 738 Q330 707 405 734" fill="none" stroke="#a1bfba" stroke-width="4" stroke-linecap="round"/>
+    <path d="M281 724 L272 711 M309 715 L306 699 M340 714 L344 698 M370 721 L379 707" stroke="#a1bfba" stroke-width="3" stroke-linecap="round"/>
+    <path d="M221 791 Q290 827 361 807 Q409 795 439 818 M208 774 Q172 749 187 718" fill="none" stroke="#091a29" stroke-width="17" stroke-linecap="round" opacity="0.62"/>
+    <path d="M221 791 Q290 827 361 807 Q409 795 439 818" fill="none" stroke="#4f8188" stroke-width="2" stroke-dasharray="7 10" opacity="0.65"/>
+    <!-- Keeper's back and shoulder, close to camera -->
+    <path d="M39 890 L48 745 Q55 676 119 653 Q176 634 219 672 L252 724 L227 890 Z" class="coat"/>
+    <path d="M61 747 Q115 718 178 737 M71 801 Q131 777 198 798" fill="none" stroke="#a85531" stroke-width="4" stroke-linecap="round"/>
+    <path d="M118 656 L128 624 L184 626 L197 661" class="skin"/>
+    <path d="M106 634 Q99 589 132 567 Q168 545 207 570 Q232 587 225 630 L198 646 L120 647 Z" class="skin"/>
+    <!-- Cap from behind -->
+    <path d="M104 599 Q97 552 137 533 Q181 519 215 551 Q229 566 223 594 L197 587 Q158 603 104 599 Z" class="cap"/>
+    <path d="M109 591 Q160 607 222 586 L223 602 Q162 623 105 607 Z" fill="#d8cbb2" stroke="#091521" stroke-width="3"/>
+    <path d="M138 540 Q158 528 180 540" fill="none" stroke="#d8cbb2" stroke-width="3" stroke-linecap="round"/>
+    <!-- Ear and telescope -->
+    <path d="M215 596 Q236 586 232 610 Q228 627 209 621" class="skin"/>
+    <path d="M213 607 L320 643" stroke="#091521" stroke-width="17" stroke-linecap="round"/>
+    <path d="M213 607 L320 643" stroke="#b68a4a" stroke-width="10" stroke-linecap="round"/>
+    <path d="M247 619 L263 625 M283 631 L299 637" stroke="#f4e9d8" stroke-width="3"/>
+    <path d="M312 638 L335 647 L329 662 L307 652 Z" fill="#183246" stroke="#091521" stroke-width="3"/>
+    <circle cx="331" cy="653" r="7" fill="#8ac0c2" stroke="#091521" stroke-width="2"/>
+    <!-- Railing -->
+    <path d="M40 856 L231 856 M57 854 L57 890 M196 854 L196 890" stroke="#263b49" stroke-width="9" stroke-linecap="round"/>
+    <path d="M44 850 L229 850" stroke="#71828a" stroke-width="3" stroke-linecap="round"/>
+    <!-- Speech bubble -->
+    <path d="M248 519 Q248 509 261 508 L425 508 Q440 509 440 523 L440 571 Q439 584 425 584 L337 584 L309 611 L315 584 L262 584 Q248 583 248 570 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3"/>
+    <text x="267" y="541" class="speech">What in the deep...?</text>
+    <text x="283" y="566" class="speech" font-size="15">It has an eye.</text>
+  </g>
+  <path d="M43 503 Q249 497 460 504 Q466 683 461 886 Q253 893 43 886 Q37 693 43 503 Z" class="frame"/>
+  <circle cx="61" cy="521" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="61" y="527" class="num">4</text>
+
+  <!-- PANEL 5: tight close-up, the logbook reveal -->
+  <g clip-path="url(#clip5)">
+    <rect x="488" y="500" width="424" height="390" fill="#182330"/>
+    <ellipse cx="800" cy="665" rx="176" ry="185" fill="url(#lampGlow)" opacity="0.65"/>
+    <path d="M488 530 L632 500 L613 890 L488 890 Z" fill="#0d1825" opacity="0.8"/>
+    <!-- Keeper's face, tight crop on the right -->
+    <path d="M700 890 Q698 813 738 766 L849 761 Q893 809 911 890 Z" class="coat"/>
+    <path d="M731 613 Q724 557 766 535 Q817 511 862 543 Q895 567 887 632 L877 715 Q855 779 797 783 Q741 774 723 716 Z" class="skin"/>
+    <!-- Cap cropped by panel -->
+    <path d="M724 582 Q708 522 757 491 Q815 464 875 501 Q905 520 893 566 L868 563 Q796 581 724 582 Z" class="cap"/>
+    <path d="M725 572 Q797 590 892 557 L896 577 Q809 610 721 591 Z" fill="#d8cbb2" stroke="#091521" stroke-width="3"/>
+    <path d="M769 503 Q794 484 824 500" fill="none" stroke="#d8cbb2" stroke-width="3" stroke-linecap="round"/>
+    <!-- Wide, worried eyes -->
+    <path d="M749 628 Q766 609 785 627 Q767 645 749 628 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3"/>
+    <circle cx="768" cy="628" r="6" fill="#183246"/><circle cx="768" cy="628" r="2.5" fill="#091521"/>
+    <path d="M824 624 Q842 605 861 622 Q844 641 824 624 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3"/>
+    <circle cx="843" cy="623" r="6" fill="#183246"/><circle cx="843" cy="623" r="2.5" fill="#091521"/>
+    <path d="M746 606 Q766 594 786 605 M822 602 Q843 590 863 601" fill="none" stroke="#5a3b2e" stroke-width="5" stroke-linecap="round"/>
+    <!-- Nose and open mouth -->
+    <path d="M807 626 Q794 663 809 675 Q821 680 829 670" fill="none" stroke="#9c664f" stroke-width="3" stroke-linecap="round"/>
+    <path d="M779 712 Q805 692 835 710 Q811 741 779 712 Z" fill="#4d2825" stroke="#091521" stroke-width="3"/>
+    <path d="M790 713 Q807 706 825 712" stroke="#f4e9d8" stroke-width="4" stroke-linecap="round"/>
+    <!-- Beard -->
+    <path d="M724 684 Q711 748 753 788 Q797 827 851 788 Q895 757 884 688 Q867 739 844 728 Q815 762 785 731 Q753 756 731 720 Z" class="beard"/>
+    <path d="M759 754 Q796 786 845 752 M778 779 Q806 795 831 777" fill="none" stroke="#38271f" stroke-width="3" stroke-linecap="round"/>
+    <!-- Logbook in left foreground -->
+    <g transform="rotate(-7 594 720)">
+      <path d="M505 591 Q567 576 637 591 L650 821 Q575 839 498 818 Z" fill="#6f4934" stroke="#091521" stroke-width="5"/>
+      <path d="M515 603 Q572 591 628 604 L639 805 Q575 821 509 804 Z" fill="#e7d7b7" stroke="#3b2b24" stroke-width="3"/>
+      <path d="M529 620 L615 614 M530 638 L619 633 M527 659 L617 654" stroke="#b8a583" stroke-width="2"/>
+      <path d="M521 664 Q568 653 622 664" fill="none" stroke="#8b3c35" stroke-width="3"/>
+      <text x="527" y="686" class="word" font-size="13" style="fill:#6f302c" font-weight="800" transform="rotate(1 527 686)">
+        <tspan x="527" dy="0">KEEP THE LAMP</tspan>
+        <tspan x="527" dy="19">LIT.</tspan>
+      </text>
+      <text x="527" y="733" class="word" font-size="12" style="fill:#332c29">
+        <tspan x="527" dy="0">While the beam</tspan>
+        <tspan x="527" dy="18">turns, it sleeps.</tspan>
+        <tspan x="527" dy="18">If the light dies,</tspan>
+        <tspan x="527" dy="18">it wakes.</tspan>
+      </text>
+      <path d="M527 800 Q567 791 620 799" fill="none" stroke="#8b3c35" stroke-width="2" stroke-linecap="round"/>
+      <path d="M539 795 L550 789 L561 796 L573 788 L585 796 L597 789 L609 796" fill="none" stroke="#6f302c" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <!-- Hand gripping the book -->
+    <path d="M618 793 Q638 772 657 785 Q669 797 655 811 L630 830 Q609 838 599 821 Z" class="skin"/>
+    <path d="M628 798 L649 817 M618 808 L638 827" stroke="#9c664f" stroke-width="2" stroke-linecap="round"/>
+    <!-- Speech bubble -->
+    <path d="M510 516 Q511 507 524 507 L691 507 Q704 508 704 521 L704 567 Q703 579 690 579 L621 579 L652 607 L606 580 L524 579 Q510 578 510 566 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3"/>
+    <text x="529" y="539" class="speech">It isn't warning</text>
+    <text x="529" y="564" class="speech">ships away...</text>
+  </g>
+  <path d="M491 503 Q703 497 908 504 Q914 688 908 886 Q702 893 491 886 Q485 694 491 503 Z" class="frame"/>
+  <circle cx="509" cy="521" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="509" y="527" class="num">5</text>
+
+  <!-- PANEL 6: waterline wide shot, the revelation -->
+  <g clip-path="url(#clip6)">
+    <rect x="936" y="500" width="424" height="390" fill="#0b1c2d"/>
+    <rect x="936" y="500" width="424" height="173" fill="#10273a"/>
+    <g fill="#f4e9d8" opacity="0.8">
+      <circle cx="1066" cy="539" r="1.7"/><circle cx="1148" cy="525" r="1.4"/>
+      <circle cx="1241" cy="552" r="1.8"/><circle cx="1324" cy="530" r="1.4"/>
+      <circle cx="1191" cy="581" r="1.3"/>
+    </g>
+    <path d="M1282 553 A25 25 0 1 0 1313 582 A22 22 0 1 1 1282 553 Z" fill="#f4e9d8" opacity="0.85"/>
+    <!-- Lighthouse on the left, keeper tiny in the lamp -->
+    <path d="M936 689 Q968 669 1003 677 L1037 691 L1020 714 L944 715 Z" fill="#172331"/>
+    <path d="M969 677 L978 558 L1021 558 L1034 679 Z" fill="#e8ddc7" stroke="#091521" stroke-width="3"/>
+    <path d="M975 623 L1027 623 L1030 644 L973 644 Z" fill="#b84f42"/>
+    <path d="M978 585 L1023 585 L1024 601 L977 601 Z" fill="#b84f42"/>
+    <path d="M972 558 L978 529 L1019 529 L1026 558 Z" fill="#183246" stroke="#091521" stroke-width="3"/>
+    <path d="M983 551 L986 535 L1012 535 L1016 551 Z" fill="#ffd166"/>
+    <path d="M967 529 L999 505 L1031 529 Z" fill="#b84f42" stroke="#091521" stroke-width="3"/>
+    <path d="M999 506 L999 490" stroke="#d8cbb2" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="1006" cy="544" r="4" fill="#d97b3f" stroke="#091521" stroke-width="1.5"/>
+    <!-- Beam: a protective arc over the sleeper -->
+    <path d="M1017 535 L1368 544 L1368 666 Q1193 646 1017 551 Z" fill="url(#beamGradient)" opacity="0.64"/>
+    <path d="M1020 537 Q1194 519 1368 544 M1020 551 Q1199 638 1368 666" fill="none" stroke="#ffe8a3" stroke-width="2" opacity="0.55"/>
+    <ellipse cx="1002" cy="542" rx="47" ry="35" fill="#ffd166" opacity="0.35" filter="url(#softBlur)"/>
+    <!-- Sea and waterline -->
+    <path d="M936 666 Q1011 652 1090 667 T1255 663 T1368 666 L1368 890 L936 890 Z" fill="url(#seaGradient)"/>
+    <path d="M936 666 Q1011 652 1090 667 T1255 663 T1368 666" fill="none" stroke="#9bc2c2" stroke-width="3" opacity="0.72"/>
+    <rect x="936" y="674" width="424" height="216" fill="url(#wavePattern)" opacity="0.32"/>
+    <!-- The creature asleep below, clearly at rest -->
+    <path d="M1043 777 Q1100 704 1192 718 Q1286 731 1322 808 Q1347 862 1292 865 Q1237 868 1223 824 Q1208 779 1152 790 Q1097 801 1043 777 Z" fill="#0a1727" stroke="#3f737c" stroke-width="4" opacity="0.94"/>
+    <path d="M1070 770 Q1122 732 1186 742 M1267 758 Q1310 785 1312 824" fill="none" stroke="#56878b" stroke-width="3" stroke-linecap="round" opacity="0.7"/>
+    <!-- Closed eye -->
+    <path d="M1155 793 Q1205 758 1257 793 Q1206 826 1155 793 Z" fill="#102b3a" stroke="#79a5a4" stroke-width="3"/>
+    <path d="M1165 793 Q1206 778 1248 793" fill="none" stroke="#b4cebd" stroke-width="4" stroke-linecap="round"/>
+    <path d="M1181 783 L1175 772 M1206 778 L1206 766 M1230 782 L1237 771" stroke="#b4cebd" stroke-width="3" stroke-linecap="round"/>
+    <!-- Slow sleep bubbles -->
+    <circle cx="1281" cy="738" r="6" fill="none" stroke="#9bc2c2" stroke-width="2" opacity="0.7"/>
+    <circle cx="1297" cy="715" r="3.5" fill="none" stroke="#9bc2c2" stroke-width="2" opacity="0.6"/>
+    <path d="M1108 703 Q1122 688 1136 703 M1141 688 Q1152 676 1163 688" fill="none" stroke="#9bc2c2" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+    <!-- Final caption -->
+    <path d="M1033 824 L1337 819 L1341 878 L1029 882 Z" fill="#f4e9d8" stroke="#091521" stroke-width="3" transform="rotate(-1 1185 850)"/>
+    <text x="1054" y="851" class="caption" font-size="20" transform="rotate(-1 1185 850)">...it's keeping something</text>
+    <text x="1110" y="875" class="caption" font-size="20" transform="rotate(-1 1185 850)">asleep.</text>
+  </g>
+  <path d="M939 503 Q1151 497 1356 504 Q1362 688 1356 886 Q1149 893 939 886 Q933 694 939 503 Z" class="frame"/>
+  <circle cx="957" cy="521" r="15" fill="#e0a55d" stroke="#091521" stroke-width="2"/>
+  <text x="957" y="527" class="num">6</text>
+
+  <!-- Footer -->
+  <path d="M43 923 Q700 914 1357 923" fill="none" stroke="#d8cbb2" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+  <text x="44" y="956" class="word" font-size="15" style="fill:#8fa9ad" letter-spacing="1">INK, SALT AIR, AND A LITTLE LAMPLIGHT</text>
+  <text x="1150" y="956" class="word" font-size="15" style="fill:#e0a55d" transform="rotate(-2 1150 956)">keep watch till dawn.</text>
+</svg>

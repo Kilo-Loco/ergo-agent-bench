@@ -1,0 +1,742 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030409">
+  <title>Event Horizon — Schwarzschild Black Hole</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #edf2ff;
+      --muted: #8d96ad;
+      --line: rgba(255,255,255,.11);
+      --panel: rgba(9,12,22,.72);
+      --accent: #e8b77d;
+    }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; }
+    body { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--ink); }
+    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; }
+    canvas.dragging { cursor: grabbing; }
+    #ui {
+      position: fixed;
+      z-index: 3;
+      top: max(22px, env(safe-area-inset-top));
+      left: max(22px, env(safe-area-inset-left));
+      width: 306px;
+      padding: 21px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--panel);
+      box-shadow: 0 18px 60px rgba(0,0,0,.36), inset 0 1px 0 rgba(255,255,255,.04);
+      backdrop-filter: blur(18px) saturate(125%);
+      -webkit-backdrop-filter: blur(18px) saturate(125%);
+      user-select: none;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+    .eyebrow { display: flex; align-items: center; gap: 8px; color: var(--accent); font-size: 9px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    .live-dot { width: 5px; height: 5px; border-radius: 50%; background: #efb477; box-shadow: 0 0 10px #efb477; }
+    h1 { margin: 9px 0 4px; font-size: 23px; line-height: 1.05; letter-spacing: .055em; font-weight: 570; }
+    .subtitle { margin: 0 0 21px; color: var(--muted); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+    .control { padding-top: 15px; margin-top: 15px; border-top: 1px solid var(--line); }
+    .control-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 11px; }
+    .control label { color: #b7c0d3; font-size: 11px; letter-spacing: .02em; }
+    output { color: #fff; font-size: 11px; font-variant-numeric: tabular-nums; }
+    input[type="range"] {
+      width: 100%; height: 18px; margin: 0; appearance: none; -webkit-appearance: none;
+      background: transparent; cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 3px; border-radius: 4px;
+      background: linear-gradient(90deg, rgba(232,183,125,.8), rgba(255,255,255,.16));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      appearance: none; -webkit-appearance: none; width: 14px; height: 14px; margin-top: -5.5px;
+      border: 2px solid #f3d4b2; border-radius: 50%; background: #17130f;
+      box-shadow: 0 0 0 3px rgba(232,183,125,.1), 0 1px 6px #000;
+    }
+    input[type="range"]::-moz-range-track { height: 3px; border-radius: 4px; background: rgba(255,255,255,.17); }
+    input[type="range"]::-moz-range-progress { height: 3px; background: rgba(232,183,125,.75); }
+    input[type="range"]::-moz-range-thumb { width: 11px; height: 11px; border: 2px solid #f3d4b2; border-radius: 50%; background: #17130f; }
+    .toggles { display: flex; gap: 13px; margin-top: 18px; }
+    .toggle { display: flex; align-items: center; gap: 5px; color: #9ca6ba; font-size: 10px; cursor: pointer; }
+    .toggle input { width: 12px; height: 12px; margin: 0; accent-color: #d7a673; }
+    .buttons { display: flex; gap: 8px; margin-top: 18px; }
+    button {
+      flex: 1; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+      background: rgba(255,255,255,.045); color: #cbd3e3; font: inherit; font-size: 10px;
+      letter-spacing: .02em; cursor: pointer; transition: background .15s, border-color .15s;
+    }
+    button:hover { background: rgba(255,255,255,.09); border-color: rgba(255,255,255,.2); }
+    button.active { color: #f0c699; border-color: rgba(232,183,125,.35); background: rgba(232,183,125,.1); }
+    #stats {
+      position: fixed; z-index: 3; top: max(22px, env(safe-area-inset-top)); right: max(22px, env(safe-area-inset-right));
+      display: flex; align-items: center; gap: 8px; padding: 8px 11px;
+      border: 1px solid var(--line); border-radius: 999px; background: rgba(7,9,16,.55);
+      backdrop-filter: blur(12px); color: #929caf; font-size: 9px; letter-spacing: .09em;
+      font-variant-numeric: tabular-nums; text-transform: uppercase; pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    #fps { color: #dbe3f3; }
+    .sep { opacity: .35; }
+    #hint {
+      position: fixed; z-index: 3; left: 50%; bottom: max(20px, env(safe-area-inset-bottom));
+      transform: translateX(-50%); color: rgba(213,221,237,.56); font-size: 10px;
+      letter-spacing: .055em; white-space: nowrap; pointer-events: none;
+      text-shadow: 0 1px 5px #000; transition: opacity .25s ease;
+    }
+    #loader {
+      position: fixed; z-index: 10; inset: 0; display: grid; place-items: center;
+      background: #020308; color: #a7b0c3; font-size: 11px; letter-spacing: .16em;
+      text-transform: uppercase; transition: opacity .5s ease;
+    }
+    #loader.hidden { opacity: 0; pointer-events: none; }
+    #error { position: fixed; z-index: 20; inset: 20px; display: none; padding: 24px; background: #120b0b; color: #ffb4a8; white-space: pre-wrap; font: 12px/1.6 monospace; }
+    body.clean #ui, body.clean #hint, body.clean #stats { opacity: 0; pointer-events: none; }
+    body.clean #ui { transform: translateX(-10px); }
+    @media (max-width: 620px) {
+      #ui { top: 12px; left: 12px; width: min(290px, calc(100vw - 24px)); padding: 17px; }
+      h1 { font-size: 20px; }
+      .subtitle { margin-bottom: 14px; }
+      #stats { top: auto; right: 14px; bottom: 14px; }
+      #hint { display: none; }
+      .control { margin-top: 11px; padding-top: 11px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="view" aria-label="Interactive ray-traced Schwarzschild black hole"></canvas>
+
+  <section id="ui" aria-label="Black hole controls">
+    <div class="eyebrow"><span class="live-dot"></span> Live raytrace</div>
+    <h1>EVENT HORIZON</h1>
+    <p class="subtitle">Schwarzschild observatory</p>
+
+    <div class="control">
+      <div class="control-head">
+        <label for="tilt">Disk tilt</label>
+        <output id="tiltValue" for="tilt">7.0°</output>
+      </div>
+      <input id="tilt" type="range" min="0" max="80" step="0.1" value="7">
+    </div>
+
+    <div class="control">
+      <div class="control-head">
+        <label for="distance">Observer distance</label>
+        <output id="distanceValue" for="distance">14.5 r<sub>s</sub></output>
+      </div>
+      <input id="distance" type="range" min="4" max="30" step="0.1" value="14.5">
+    </div>
+
+    <div class="toggles">
+      <label class="toggle"><input id="disk" type="checkbox" checked> Disk</label>
+      <label class="toggle"><input id="stars" type="checkbox" checked> Stars</label>
+      <label class="toggle"><input id="ring" type="checkbox" checked> Photon ring</label>
+    </div>
+
+    <div class="buttons">
+      <button id="reset" type="button">Reset view</button>
+      <button id="orbit" type="button" aria-pressed="false">Auto-orbit</button>
+    </div>
+  </section>
+
+  <div id="stats"><span id="fps">— FPS</span><span class="sep">·</span><span id="resolution">—</span><span class="sep">·</span><span>WebGL2</span></div>
+  <div id="hint">Drag to orbit &nbsp;·&nbsp; Scroll to zoom &nbsp;·&nbsp; H hide interface &nbsp;·&nbsp; R reset</div>
+  <div id="loader">Tracing light paths</div>
+  <div id="error"></div>
+
+  <script>
+  (() => {
+    'use strict';
+
+    const canvas = document.getElementById('view');
+    const errorBox = document.getElementById('error');
+    const showError = (message) => {
+      errorBox.style.display = 'block';
+      errorBox.textContent = message;
+      document.getElementById('loader').classList.add('hidden');
+    };
+
+    const gl = canvas.getContext('webgl2', {
+      alpha: false,
+      antialias: false,
+      depth: false,
+      stencil: false,
+      powerPreference: 'high-performance',
+      preserveDrawingBuffer: false
+    });
+    if (!gl) {
+      showError('This visualization needs WebGL 2. Please open it in a current version of Safari, Chrome, Edge, or Firefox.');
+      return;
+    }
+
+    const vertexSource = `#version 300 es
+    precision highp float;
+    const vec2 POSITIONS[3] = vec2[3](
+      vec2(-1.0, -1.0), vec2(3.0, -1.0), vec2(-1.0, 3.0)
+    );
+    void main() { gl_Position = vec4(POSITIONS[gl_VertexID], 0.0, 1.0); }
+    `;
+
+    const fragmentSource = `#version 300 es
+    precision highp float;
+    out vec4 outColor;
+
+    uniform vec2 uResolution;
+    uniform vec3 uCamPos;
+    uniform vec3 uDiskNormal;
+    uniform vec3 uDiskU;
+    uniform vec3 uDiskV;
+    uniform sampler2D uStarMap;
+    uniform float uTime;
+    uniform float uDiskOn;
+    uniform float uStarsOn;
+    uniform float uRingOn;
+
+    const float RS = 1.0;
+    const float DISK_INNER = 3.0;
+    const float DISK_OUTER = 8.5;
+    const float B_CRIT = 2.598076211;
+    const float PI = 3.14159265359;
+    const int MAX_STEPS = 180;
+
+    vec3 spaceBackground(vec3 d) {
+      vec3 axis = normalize(vec3(-0.28, 0.86, 0.34));
+      float latitude = dot(d, axis);
+      float band = exp(-5.2 * abs(latitude));
+      float broadBand = exp(-1.9 * abs(latitude));
+      float clouds = 0.5 + 0.5 * sin(d.x * 21.0 + sin(d.z * 13.0) * 1.7)
+                              * sin(d.z * 17.0 - d.y * 11.0 + d.x * 4.0);
+      float fineDust = 0.5 + 0.5 * sin(d.y * 47.0 + d.x * 19.0 - d.z * 23.0);
+      vec3 col = vec3(0.00035, 0.00055, 0.0013);
+      col += vec3(0.009, 0.012, 0.025) * broadBand * (0.34 + 0.32 * clouds);
+      col += vec3(0.021, 0.023, 0.038) * band * (0.28 + 0.52 * clouds) * (0.72 + 0.28 * fineDust);
+
+      if (uStarsOn > 0.5) {
+        vec2 uv = vec2(atan(d.z, d.x) / (2.0 * PI) + 0.5, acos(clamp(d.y, -1.0, 1.0)) / PI);
+        vec3 stars = textureLod(uStarMap, uv, 0.65).rgb;
+        col += stars * vec3(1.15, 1.18, 1.28) * 1.75;
+      }
+      return col;
+    }
+
+    vec3 acesToneMap(vec3 x) {
+      return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+    }
+
+    float hash12(vec2 p) {
+      vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+      p3 += dot(p3, p3.yzx + 33.33);
+      return fract((p3.x + p3.y) * p3.z);
+    }
+
+    void main() {
+      vec2 ndc = (2.0 * gl_FragCoord.xy - uResolution.xy) / uResolution.y;
+      float focal = 2.14450692;
+      vec3 forward = normalize(-uCamPos);
+      vec3 right = normalize(cross(forward, vec3(0.0, 1.0, 0.0)));
+      vec3 up = cross(right, forward);
+      vec3 rayDir = normalize(forward * focal + right * ndc.x + up * ndc.y);
+      vec3 camPos = uCamPos;
+      float r0 = length(camPos);
+
+      vec3 planeP = camPos / r0;
+      vec3 tangent = rayDir - planeP * dot(rayDir, planeP);
+      float tangentLength = length(tangent);
+      float impact = length(cross(camPos, rayDir)) * inversesqrt(max(0.05, 1.0 - RS / r0));
+
+      vec3 color = vec3(0.0);
+      float transmission = 1.0;
+      bool captured = false;
+      bool escaped = false;
+      vec3 outgoingDir = rayDir;
+      vec3 planeQ = vec3(0.0, 0.0, 1.0);
+
+      if (tangentLength < 0.000001) {
+        if (dot(rayDir, planeP) < 0.0) captured = true;
+        else { escaped = true; outgoingDir = rayDir; }
+      } else {
+        planeQ = tangent / tangentLength;
+        vec2 x = vec2(r0, 0.0);
+        vec2 v = vec2(dot(rayDir, planeP), tangentLength);
+        float h2 = max(0.0000001, r0 * r0 * v.y * v.y);
+        vec3 previousWorld = camPos;
+        vec3 previousPlaneVelocity = v.x * planeP + v.y * planeQ;
+        float previousPlaneDistance = dot(camPos, uDiskNormal);
+        float escapeRadius = max(r0 + 0.6, DISK_OUTER + 0.6);
+
+        for (int i = 0; i < MAX_STEPS; i++) {
+          float r = length(x);
+          if (r < 0.985 * RS) {
+            captured = true;
+            escaped = false;
+            break;
+          }
+
+          float r2 = dot(x, x);
+          // No emitted light can return from inside the ISCO on a captured
+          // trajectory, so the horizon does not need to be approached slowly.
+          if (impact < B_CRIT * 0.985 && r < DISK_INNER) {
+            captured = true;
+            escaped = false;
+            break;
+          }
+          float dt = clamp(0.085 * r, 0.025, 0.42);
+          vec2 acceleration = (-1.5 * h2 / (r2 * r2 * r)) * x;
+          vec2 nextV = v + acceleration * dt;
+          vec2 nextX = x + nextV * dt;
+          vec3 world = planeP * nextX.x + planeQ * nextX.y;
+          float planeDistance = dot(world, uDiskNormal);
+
+          if (uDiskOn > 0.5 && planeDistance * previousPlaneDistance < 0.0) {
+            float t = previousPlaneDistance / (previousPlaneDistance - planeDistance);
+            vec3 hit = mix(previousWorld, world, clamp(t, 0.0, 1.0));
+            float hitR = length(hit);
+
+            if (hitR > DISK_INNER && hitR < DISK_OUTER) {
+              vec3 radial = hit / hitR;
+              vec2 velocity2 = mix(v, nextV, clamp(t, 0.0, 1.0));
+              vec3 backwardVelocity = planeP * velocity2.x + planeQ * velocity2.y;
+              vec3 photonDir = normalize(-backwardVelocity);
+              vec3 gasVelocity = normalize(cross(radial, uDiskNormal));
+              float orbitalSpeed = clamp(inversesqrt(max(0.25, 2.0 * (hitR - RS))), 0.0, 0.56);
+              float gamma = inversesqrt(max(0.12, 1.0 - orbitalSpeed * orbitalSpeed));
+              float doppler = 1.0 / (gamma * (1.0 - orbitalSpeed * dot(gasVelocity, photonDir)));
+              doppler = clamp(doppler, 0.48, 1.9);
+
+              float radial01 = clamp((hitR - DISK_INNER) / (DISK_OUTER - DISK_INNER), 0.0, 1.0);
+              float innerEdge = smoothstep(0.0, 0.055, radial01);
+              float outerEdge = 1.0 - smoothstep(0.63, 1.0, radial01);
+              float density = innerEdge * outerEdge;
+              float diskAngle = atan(dot(hit, uDiskV), dot(hit, uDiskU));
+              float rotation = uTime * 0.24 * pow(DISK_INNER / hitR, 1.5);
+              float a = diskAngle - rotation;
+              float logR = log(hitR);
+              float spiral = sin(a * 6.0 + logR * 17.0 - uTime * 0.28);
+              float fine = sin(a * 23.0 - logR * 43.0 + sin(a * 3.0) * 1.8);
+              float turbulence = clamp(0.76 + 0.16 * spiral + 0.08 * fine, 0.38, 1.14);
+
+              float heat = 1.0 - radial01;
+              vec3 cool = vec3(1.0, 0.115, 0.012);
+              vec3 middle = vec3(1.0, 0.57, 0.16);
+              vec3 hot = vec3(0.71, 0.84, 1.0);
+              vec3 diskColor = mix(cool, middle, smoothstep(0.02, 0.58, heat));
+              diskColor = mix(diskColor, hot, smoothstep(0.57, 1.0, heat));
+              diskColor = mix(diskColor * vec3(1.0, 0.53, 0.24),
+                              diskColor * vec3(0.76, 0.88, 1.2), smoothstep(0.68, 1.48, doppler));
+
+              float beaming = pow(doppler, 2.6);
+              float innerHeat = 0.5 + 1.35 * pow(heat, 2.0);
+              float alpha = clamp(density * (0.7 + 0.23 * turbulence), 0.0, 0.93);
+              vec3 emission = diskColor * innerHeat * turbulence * beaming * 1.15;
+              color += transmission * emission * alpha;
+              transmission *= 1.0 - alpha;
+            }
+          }
+
+          x = nextX;
+          v = nextV;
+          previousWorld = world;
+          previousPlaneVelocity = planeP * v.x + planeQ * v.y;
+          previousPlaneDistance = planeDistance;
+
+          float nextR = length(nextX);
+          if (nextR > escapeRadius && dot(nextX, nextV) > 0.0) {
+            escaped = true;
+            outgoingDir = normalize(planeP * v.x + planeQ * v.y);
+            break;
+          }
+        }
+
+        if (!captured && !escaped) {
+          outgoingDir = normalize(planeP * v.x + planeQ * v.y);
+          escaped = true;
+        }
+      }
+
+      // The critical impact parameter is the exact shadow boundary. Keeping it
+      // analytic prevents a bright pixel leaking through the event horizon.
+      if (impact < B_CRIT * 0.996) escaped = false;
+      if (captured) escaped = false;
+
+      if (escaped && transmission > 0.003) {
+        color += transmission * spaceBackground(normalize(outgoingDir));
+      }
+
+      if (uRingOn > 0.5 && transmission > 0.003) {
+        float ringDistance = abs(impact - B_CRIT);
+        float aa = max(0.0035, fwidth(impact) * 0.75);
+        float core = exp(-ringDistance / (0.013 + aa));
+        float fineCore = exp(-ringDistance / max(0.0035, aa * 0.55));
+        float halo = exp(-ringDistance / 0.16);
+        vec3 ringColor = vec3(1.0, 0.64, 0.29) * (core * 1.25 + fineCore * 1.8 + halo * 0.065);
+        color += transmission * ringColor;
+      }
+
+      color *= 1.12;
+      color = acesToneMap(color);
+      color = pow(color, vec3(1.0 / 2.2));
+
+      vec2 screenUV = gl_FragCoord.xy / uResolution.xy;
+      float vignette = screenUV.x * screenUV.y * (1.0 - screenUV.x) * (1.0 - screenUV.y);
+      color *= 0.94 + 0.06 * pow(clamp(vignette * 16.0, 0.0, 1.0), 0.25);
+      color += (hash12(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) / 255.0;
+      outColor = vec4(color, 1.0);
+    }
+    `;
+
+    function compileShader(type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        const log = gl.getShaderInfoLog(shader);
+        gl.deleteShader(shader);
+        throw new Error(log || 'Shader compilation failed');
+      }
+      return shader;
+    }
+
+    let program;
+    try {
+      const vs = compileShader(gl.VERTEX_SHADER, vertexSource);
+      const fs = compileShader(gl.FRAGMENT_SHADER, fragmentSource);
+      program = gl.createProgram();
+      gl.attachShader(program, vs);
+      gl.attachShader(program, fs);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program) || 'Shader link failed');
+      }
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+    } catch (error) {
+      showError(String(error.message || error));
+      return;
+    }
+
+    gl.useProgram(program);
+    const vao = gl.createVertexArray();
+    gl.bindVertexArray(vao);
+    const uniforms = {};
+    for (const name of ['uResolution', 'uCamPos', 'uDiskNormal', 'uDiskU', 'uDiskV', 'uStarMap', 'uTime', 'uDiskOn', 'uStarsOn', 'uRingOn']) {
+      uniforms[name] = gl.getUniformLocation(program, name);
+    }
+
+    // A seamless equirectangular star map. It is sampled with the escaped
+    // geodesic direction, so every star is lensed by the same light paths.
+    function createStarMap() {
+      const width = 4096;
+      const height = 2048;
+      const starCanvas = document.createElement('canvas');
+      starCanvas.width = width;
+      starCanvas.height = height;
+      const ctx = starCanvas.getContext('2d', { alpha: false });
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, width, height);
+
+      let seed = 0x72a91f3d;
+      const random = () => {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        return (seed >>> 0) / 4294967296;
+      };
+      const palette = [
+        [191, 211, 255], [213, 225, 255], [255, 255, 255],
+        [255, 239, 211], [255, 218, 175], [177, 204, 255]
+      ];
+      const drawWrapped = (x, y, radius, color, alpha) => {
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = `rgb(${color[0]},${color[1]},${color[2]})`;
+        for (const offset of [0, -width, width]) {
+          const xx = x + offset;
+          if (xx < -8 || xx > width + 8) continue;
+          ctx.beginPath();
+          ctx.arc(xx, y, radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      };
+
+      const starCount = 30000;
+      for (let i = 0; i < starCount; i++) {
+        const x = random() * width;
+        const theta = Math.acos(1 - 2 * random());
+        const y = theta / Math.PI * height;
+        const magnitude = Math.pow(random(), 3.4);
+        const radius = 0.48 + magnitude * 1.25;
+        const alpha = Math.min(1, 0.28 + magnitude * 0.88);
+        drawWrapped(x, y, radius, palette[(random() * palette.length) | 0], alpha);
+      }
+
+      // A small population of bright stars with soft halos and diffraction spikes.
+      for (let i = 0; i < 210; i++) {
+        const x = random() * width;
+        const theta = Math.acos(1 - 2 * random());
+        const y = theta / Math.PI * height;
+        const color = palette[(random() * palette.length) | 0];
+        const strength = 0.45 + random() * 0.55;
+        const glowRadius = 3 + random() * 8;
+        for (const offset of [0, -width, width]) {
+          const xx = x + offset;
+          if (xx < -15 || xx > width + 15) continue;
+          const glow = ctx.createRadialGradient(xx, y, 0, xx, y, glowRadius);
+          glow.addColorStop(0, `rgba(${color[0]},${color[1]},${color[2]},${0.55 * strength})`);
+          glow.addColorStop(0.16, `rgba(${color[0]},${color[1]},${color[2]},${0.22 * strength})`);
+          glow.addColorStop(1, `rgba(${color[0]},${color[1]},${color[2]},0)`);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = glow;
+          ctx.beginPath();
+          ctx.arc(xx, y, glowRadius, 0, Math.PI * 2);
+          ctx.fill();
+          if (strength > 0.76) {
+            ctx.globalAlpha = 0.18 * strength;
+            ctx.fillStyle = `rgb(${color[0]},${color[1]},${color[2]})`;
+            ctx.fillRect(xx - glowRadius * 1.8, y - 0.35, glowRadius * 3.6, 0.7);
+            ctx.fillRect(xx - 0.35, y - glowRadius * 1.25, 0.7, glowRadius * 2.5);
+          }
+        }
+        drawWrapped(x, y, 0.9 + strength * 1.1, color, 0.95);
+      }
+      ctx.globalAlpha = 1;
+
+      const texture = gl.createTexture();
+      gl.bindTexture(gl.TEXTURE_2D, texture);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, starCanvas);
+      gl.generateMipmap(gl.TEXTURE_2D);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const anisotropy = gl.getExtension('EXT_texture_filter_anisotropic');
+      if (anisotropy) {
+        gl.texParameterf(gl.TEXTURE_2D, anisotropy.TEXTURE_MAX_ANISOTROPY_EXT,
+          Math.min(8, gl.getParameter(anisotropy.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+      }
+      return texture;
+    }
+
+    const starMap = createStarMap();
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D, starMap);
+    gl.uniform1i(uniforms.uStarMap, 0);
+
+    const ui = {
+      tilt: document.getElementById('tilt'),
+      distance: document.getElementById('distance'),
+      tiltValue: document.getElementById('tiltValue'),
+      distanceValue: document.getElementById('distanceValue'),
+      disk: document.getElementById('disk'),
+      stars: document.getElementById('stars'),
+      ring: document.getElementById('ring'),
+      orbit: document.getElementById('orbit'),
+      reset: document.getElementById('reset'),
+      fps: document.getElementById('fps'),
+      resolution: document.getElementById('resolution')
+    };
+
+    const defaults = { yaw: 0.08, pitch: 0.055, distance: 14.5, tilt: 7.0 };
+    let yaw = defaults.yaw;
+    let pitch = defaults.pitch;
+    let targetYaw = yaw;
+    let targetPitch = pitch;
+    let distance = defaults.distance;
+    let targetDistance = distance;
+    let autoOrbit = false;
+
+    function updateLabels() {
+      ui.tiltValue.textContent = `${Number(ui.tilt.value).toFixed(1)}°`;
+      ui.distanceValue.innerHTML = `${targetDistance.toFixed(1)} r<sub>s</sub>`;
+    }
+    ui.tilt.addEventListener('input', updateLabels);
+    ui.distance.addEventListener('input', () => {
+      targetDistance = Number(ui.distance.value);
+      updateLabels();
+    });
+    updateLabels();
+
+    function resetView() {
+      targetYaw = defaults.yaw;
+      targetPitch = defaults.pitch;
+      targetDistance = defaults.distance;
+      ui.distance.value = String(defaults.distance);
+      ui.tilt.value = String(defaults.tilt);
+      autoOrbit = false;
+      ui.orbit.classList.remove('active');
+      ui.orbit.setAttribute('aria-pressed', 'false');
+      updateLabels();
+    }
+    ui.reset.addEventListener('click', resetView);
+    ui.orbit.addEventListener('click', () => {
+      autoOrbit = !autoOrbit;
+      ui.orbit.classList.toggle('active', autoOrbit);
+      ui.orbit.setAttribute('aria-pressed', String(autoOrbit));
+    });
+
+    let dragging = false;
+    let lastPointerX = 0;
+    let lastPointerY = 0;
+    canvas.addEventListener('pointerdown', (event) => {
+      dragging = true;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      canvas.classList.add('dragging');
+      canvas.setPointerCapture(event.pointerId);
+      autoOrbit = false;
+      ui.orbit.classList.remove('active');
+      ui.orbit.setAttribute('aria-pressed', 'false');
+    });
+    canvas.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const dx = event.clientX - lastPointerX;
+      const dy = event.clientY - lastPointerY;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      targetYaw -= dx * 0.0042;
+      targetPitch = Math.max(-1.35, Math.min(1.35, targetPitch + dy * 0.0042));
+    });
+    const endDrag = (event) => {
+      dragging = false;
+      canvas.classList.remove('dragging');
+      if (event.pointerId !== undefined && canvas.hasPointerCapture(event.pointerId)) {
+        canvas.releasePointerCapture(event.pointerId);
+      }
+    };
+    canvas.addEventListener('pointerup', endDrag);
+    canvas.addEventListener('pointercancel', endDrag);
+    canvas.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const amount = Math.exp(event.deltaY * 0.0011);
+      targetDistance = Math.max(4, Math.min(30, targetDistance * amount));
+      ui.distance.value = String(targetDistance);
+      updateLabels();
+    }, { passive: false });
+    canvas.addEventListener('dblclick', resetView);
+
+    window.addEventListener('keydown', (event) => {
+      if (event.target instanceof HTMLInputElement) return;
+      if (event.key === 'h' || event.key === 'H') document.body.classList.toggle('clean');
+      if (event.key === 'r' || event.key === 'R') resetView();
+      if (event.code === 'Space') {
+        event.preventDefault();
+        ui.orbit.click();
+      }
+    });
+
+    let quality = 0.82;
+    let lastQualityChange = performance.now();
+    let fpsFrames = 0;
+    let fpsStart = lastQualityChange;
+    let lastFrameTime = lastQualityChange;
+    let displayRefresh = 60;
+
+    function resize() {
+      const cssWidth = Math.max(1, window.innerWidth);
+      const cssHeight = Math.max(1, window.innerHeight);
+      const maxPixels = 1650000;
+      const baseScale = Math.min(window.devicePixelRatio || 1, 1.5,
+        Math.sqrt(maxPixels / (cssWidth * cssHeight)));
+      const scale = Math.max(0.35, baseScale * quality);
+      const width = Math.max(2, Math.round(cssWidth * scale));
+      const height = Math.max(2, Math.round(cssHeight * scale));
+      if (canvas.width !== width || canvas.height !== height) {
+        canvas.width = width;
+        canvas.height = height;
+        gl.viewport(0, 0, width, height);
+      }
+      ui.resolution.textContent = `${(width * height / 1000000).toFixed(1)} MP`;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    let firstFrame = true;
+    function render(now) {
+      const rawDelta = now - lastFrameTime;
+      lastFrameTime = now;
+      const dt = Math.min(0.05, Math.max(0.0, rawDelta * 0.001));
+      if (autoOrbit && !dragging) targetYaw += dt * 0.045;
+
+      const smoothing = 1 - Math.exp(-dt * 11);
+      yaw += (targetYaw - yaw) * smoothing;
+      pitch += (targetPitch - pitch) * smoothing;
+      distance += (targetDistance - distance) * smoothing;
+
+      const cosPitch = Math.cos(pitch);
+      const camPos = [
+        distance * Math.sin(yaw) * cosPitch,
+        distance * Math.sin(pitch),
+        distance * Math.cos(yaw) * cosPitch
+      ];
+      const tilt = Number(ui.tilt.value) * Math.PI / 180;
+      const diskNormal = [0, Math.cos(tilt), Math.sin(tilt)];
+      const diskU = [1, 0, 0];
+      const diskV = [0, Math.sin(tilt), -Math.cos(tilt)];
+
+      gl.useProgram(program);
+      gl.bindVertexArray(vao);
+      gl.uniform2f(uniforms.uResolution, canvas.width, canvas.height);
+      gl.uniform3fv(uniforms.uCamPos, camPos);
+      gl.uniform3fv(uniforms.uDiskNormal, diskNormal);
+      gl.uniform3fv(uniforms.uDiskU, diskU);
+      gl.uniform3fv(uniforms.uDiskV, diskV);
+      gl.uniform1f(uniforms.uTime, now * 0.001);
+      gl.uniform1f(uniforms.uDiskOn, ui.disk.checked ? 1 : 0);
+      gl.uniform1f(uniforms.uStarsOn, ui.stars.checked ? 1 : 0);
+      gl.uniform1f(uniforms.uRingOn, ui.ring.checked ? 1 : 0);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+      if (firstFrame) {
+        firstFrame = false;
+        requestAnimationFrame(() => document.getElementById('loader').classList.add('hidden'));
+      }
+
+      fpsFrames++;
+      const fpsElapsed = now - fpsStart;
+      if (fpsElapsed >= 900) {
+        const fps = fpsFrames * 1000 / fpsElapsed;
+        ui.fps.textContent = `${Math.round(fps)} FPS`;
+        fpsFrames = 0;
+        fpsStart = now;
+
+        // Resolution is the quality valve: the geodesic integrator keeps its
+        // full step budget, while the image scales to hold an interactive rate.
+        if (now - lastQualityChange > 1900 && fpsElapsed < 2000) {
+          let nextQuality = quality;
+          if (fps < displayRefresh * 0.79 && quality > 0.41) nextQuality = Math.max(0.4, quality - 0.1);
+          else if (fps > displayRefresh * 0.93 && quality < 0.99) nextQuality = Math.min(1, quality + 0.09);
+          if (nextQuality !== quality) {
+            quality = nextQuality;
+            lastQualityChange = now;
+            resize();
+          }
+        }
+      }
+      requestAnimationFrame(render);
+    }
+    // Some laptops expose a 30 Hz compositor even on a high-refresh panel.
+    // Measure the browser's real rAF cadence before deciding that a frame is
+    // "slow"; otherwise auto-quality would needlessly blur a 30 Hz display.
+    const refreshSamples = [];
+    let refreshLast = performance.now();
+    function measureRefresh(now) {
+      const delta = now - refreshLast;
+      refreshLast = now;
+      if (delta > 1 && delta < 100) refreshSamples.push(delta);
+      if (refreshSamples.length < 28) {
+        requestAnimationFrame(measureRefresh);
+        return;
+      }
+      refreshSamples.sort((a, b) => a - b);
+      const median = refreshSamples[refreshSamples.length >> 1];
+      displayRefresh = Math.max(24, Math.min(120, 1000 / median));
+      lastFrameTime = performance.now();
+      fpsStart = lastFrameTime;
+      lastQualityChange = lastFrameTime;
+      requestAnimationFrame(render);
+    }
+    requestAnimationFrame(measureRefresh);
+  })();
+  </script>
+</body>
+</html>

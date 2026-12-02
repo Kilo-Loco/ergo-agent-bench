@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17221d">
+  <title>Gambit — Browser Chess</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Gambit chess home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>
+          <strong>Gambit</strong>
+          <small>A quiet game of strategy</small>
+        </span>
+      </a>
+      <div class="topbar-actions">
+        <label class="difficulty-control" for="difficulty">
+          <span>Difficulty</span>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </label>
+        <button class="button button-ghost" id="undoButton" type="button" title="Undo your last turn (Ctrl/⌘ Z)">
+          <span aria-hidden="true">↶</span> Undo
+        </button>
+        <button class="button button-primary" type="button" data-new-game>
+          <span aria-hidden="true">＋</span> New game
+        </button>
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-column" aria-label="Chess game">
+        <div class="player-card opponent-card">
+          <div class="avatar avatar-dark" aria-hidden="true">♚</div>
+          <div class="player-info">
+            <strong>Computer</strong>
+            <span><span class="mini-dot"></span><span id="difficultyLabel">Medium</span> · Black</span>
+          </div>
+          <div class="turn-indicator" id="turnLabel">White to move</div>
+        </div>
+
+        <div class="board-frame">
+          <div class="board-rim">
+            <div id="board" class="board" role="grid" aria-label="Chessboard. You play White. Rank 1 is closest to you."></div>
+          </div>
+          <div class="promotion-layer" id="promotionLayer" hidden>
+            <div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+              <span class="promotion-eyebrow">Pawn promotion</span>
+              <h2 id="promotionTitle">Choose your piece</h2>
+              <div class="promotion-choices" id="promotionChoices"></div>
+              <button type="button" class="promotion-cancel" id="cancelPromotion">Cancel move</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-card human-card">
+          <div class="avatar avatar-light" aria-hidden="true">♔</div>
+          <div class="player-info">
+            <strong>You</strong>
+            <span><span class="mini-dot human-dot"></span>White</span>
+          </div>
+          <span class="local-badge">Local game</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Game information">
+        <section class="status-panel">
+          <div class="status-heading">
+            <span class="status-dot active" id="statusDot" aria-hidden="true"></span>
+            <div>
+              <span class="section-kicker">Game status</span>
+              <h1 id="statusTitle">Your turn</h1>
+            </div>
+          </div>
+          <p id="statusDetail">Select a white piece to see its legal moves.</p>
+          <div class="status-meta">
+            <span id="moveCount">0 plies · 0 moves</span>
+            <span class="meta-separator" aria-hidden="true">•</span>
+            <span>No clock</span>
+          </div>
+        </section>
+
+        <section class="moves-panel">
+          <div class="moves-header">
+            <div>
+              <span class="section-kicker">Score sheet</span>
+              <h2>Moves</h2>
+            </div>
+            <span class="notation-badge">SAN</span>
+          </div>
+          <div class="move-list" id="moveList" aria-live="polite" aria-label="Move history"></div>
+        </section>
+
+        <section class="rules-panel">
+          <h2>Rules enforced</h2>
+          <p>Legal moves, check &amp; mate, castling, en passant, promotion, stalemate, fifty-move and threefold repetition.</p>
+          <button class="text-button" type="button" data-new-game>Reset the board <span aria-hidden="true">→</span></button>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Play thoughtfully. Every move is saved on this score sheet.</span>
+      <span><kbd>Esc</kbd> cancel promotion &nbsp;·&nbsp; <kbd>⌘/Ctrl Z</kbd> undo turn</span>
+    </footer>
+  </div>
+  <div class="sr-only" id="announcement" aria-live="assertive" aria-atomic="true"></div>
+
+  <script src="chess-core.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

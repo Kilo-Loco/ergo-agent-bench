@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+<title>Schwarzschild — Real-time Black Hole</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<aside id="ui">
+  <div class="title">
+    <div>
+      <h1>Schwarzschild</h1>
+      <p class="sub">real-time null-geodesic raytracer</p>
+    </div>
+    <div id="stats" class="stats">— fps</div>
+  </div>
+
+  <div class="control">
+    <label for="tilt">Disk tilt <output id="tiltOut">87°</output></label>
+    <input id="tilt" type="range" min="0" max="89" step="0.1" value="87" />
+    <div class="scale"><span>face-on</span><span>edge-on</span></div>
+  </div>
+
+  <div class="control">
+    <label for="distance">Observer distance <output id="distanceOut">22.0 r<sub>s</sub></output></label>
+    <input id="distance" type="range" min="5" max="50" step="0.1" value="22" />
+    <div class="scale"><span>5 r<sub>s</sub></span><span>50 r<sub>s</sub></span></div>
+  </div>
+
+  <div class="control">
+    <label for="brightness">Disk brightness <output id="brightnessOut">1.00</output></label>
+    <input id="brightness" type="range" min="0" max="2.5" step="0.01" value="1.0" />
+  </div>
+
+  <div class="control">
+    <label for="exposure">Exposure <output id="exposureOut">1.05</output></label>
+    <input id="exposure" type="range" min="0.3" max="2.5" step="0.01" value="1.05" />
+  </div>
+
+  <div class="row">
+    <button id="reset" type="button">Reset view</button>
+    <label class="check"><input id="spin" type="checkbox" /> auto-orbit</label>
+  </div>
+
+  <p class="hint">Drag to orbit · scroll / pinch to zoom<br />The approaching side of the disk is Doppler boosted.</p>
+</aside>
+
+<div id="fallback" hidden>
+  <h2>WebGL2 is required</h2>
+  <p>This raytracer needs WebGL2 with floating point render targets. Try a current version of Chrome, Edge, Firefox or Safari.</p>
+</div>
+<div id="error" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

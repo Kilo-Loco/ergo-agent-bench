@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#24352b" />
+    <meta
+      name="description"
+      content="Play a complete game of chess against the computer. Legal moves, all draws, undo, and three difficulty levels."
+    />
+    <title>Gambit — Chess</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="chess-engine.js"></script>
+    <script defer src="ai.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Gambit home">
+          <span class="brand-mark" aria-hidden="true">♞</span>
+          <span class="brand-copy">
+            <strong>Gambit</strong>
+            <small>The classic game, well played.</small>
+          </span>
+        </a>
+        <div class="topbar-actions">
+          <label class="difficulty-control" for="difficulty">
+            <span>Difficulty</span>
+            <span class="select-wrap">
+              <select id="difficulty" aria-label="Computer difficulty">
+                <option value="easy">Easy</option>
+                <option value="medium" selected>Medium</option>
+                <option value="hard">Hard</option>
+              </select>
+              <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+            </span>
+          </label>
+          <button id="new-game-top" class="button button-dark" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M16 7a6.5 6.5 0 1 0 .2 5M16 3v4h-4" />
+            </svg>
+            New game
+          </button>
+        </div>
+      </header>
+
+      <main class="game-layout">
+        <section class="board-column" aria-label="Chess board">
+          <div class="player-bar opponent-bar">
+            <div class="player-identity">
+              <span class="avatar avatar-computer" aria-hidden="true">♞</span>
+              <span class="player-copy">
+                <strong>Computer</strong>
+                <small><span id="difficulty-label">Medium</span> opponent</small>
+              </span>
+            </div>
+            <div id="thinking" class="thinking" hidden>
+              <span class="thinking-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>Thinking</span>
+            </div>
+            <span id="opponent-result" class="result-chip" hidden></span>
+          </div>
+
+          <div class="board-frame">
+            <div class="board-inner">
+              <div
+                id="board"
+                class="board"
+                role="grid"
+                aria-label="Chess board. You play White."
+              ></div>
+            </div>
+          </div>
+
+          <div class="player-bar human-bar">
+            <div class="player-identity">
+              <span class="avatar avatar-human" aria-hidden="true">♔</span>
+              <span class="player-copy">
+                <strong>You</strong>
+                <small>Playing White</small>
+              </span>
+            </div>
+            <span class="turn-label" id="turn-label">Your turn</span>
+          </div>
+        </section>
+
+        <aside class="sidebar" aria-label="Game information">
+          <section class="status-card" aria-live="polite" aria-atomic="true">
+            <div class="status-heading">
+              <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+              <span id="status-kicker">WHITE TO MOVE</span>
+            </div>
+            <h1 id="status-title">Your move</h1>
+            <p id="status-detail">Choose a piece to see its legal moves.</p>
+          </section>
+
+          <section class="score-card">
+            <div class="section-header">
+              <h2>Move list</h2>
+              <span id="move-count">0 moves</span>
+            </div>
+            <div class="move-table-head" aria-hidden="true">
+              <span>#</span><span>White</span><span>Black</span>
+            </div>
+            <div id="move-list" class="move-list" tabindex="0" aria-label="Move list">
+              <div class="empty-moves">
+                <span aria-hidden="true">♟</span>
+                <p>Your game begins here.</p>
+                <small>Moves will appear in algebraic notation.</small>
+              </div>
+            </div>
+          </section>
+
+          <div class="game-actions">
+            <button id="undo" class="button button-secondary" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M8 5 3 9l5 4M4 9h7a5 5 0 0 1 5 5v1" />
+              </svg>
+              Undo move
+            </button>
+            <button id="new-game" class="button button-primary" type="button">
+              <svg viewBox="0 0 20 20" aria-hidden="true">
+                <path d="M10 3v14M3 10h14" />
+              </svg>
+              New game
+            </button>
+          </div>
+
+          <details class="rules-card">
+            <summary>
+              <span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm0-9v5M10 5.5v.5" /></svg>Rules &amp; draw conditions</span>
+              <svg class="chevron" viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1 5 5 5-5" /></svg>
+            </summary>
+            <div class="rules-content">
+              <p>All standard legal moves are enforced, including castling, en passant, and promotion.</p>
+              <ul>
+                <li><strong>Threefold repetition</strong> is an automatic draw.</li>
+                <li><strong>Fifty moves</strong> without a pawn move or capture is a draw.</li>
+                <li>Stalemate and insufficient material are also draws.</li>
+              </ul>
+              <p class="shortcut-hint"><kbd>U</kbd> undo &nbsp; <kbd>N</kbd> new game</p>
+            </div>
+          </details>
+        </aside>
+      </main>
+
+      <footer class="footer">
+        <span>White always moves first.</span>
+        <span>No accounts. No network. Just chess.</span>
+      </footer>
+    </div>
+
+    <dialog id="promotion-dialog" class="modal promotion-modal" aria-labelledby="promotion-title">
+      <div class="modal-inner">
+        <span class="modal-eyebrow">PAWN PROMOTION</span>
+        <h2 id="promotion-title">Choose your piece</h2>
+        <p>Your pawn has reached the final rank.</p>
+        <div class="promotion-options">
+          <button type="button" data-promotion="q">
+            <span class="promotion-piece">♛</span><strong>Queen</strong><kbd>Q</kbd>
+          </button>
+          <button type="button" data-promotion="r">
+            <span class="promotion-piece">♜</span><strong>Rook</strong><kbd>R</kbd>
+          </button>
+          <button type="button" data-promotion="b">
+            <span class="promotion-piece">♝</span><strong>Bishop</strong><kbd>B</kbd>
+          </button>
+          <button type="button" data-promotion="n">
+            <span class="promotion-piece">♞</span><strong>Knight</strong><kbd>N</kbd>
+          </button>
+        </div>
+        <button id="cancel-promotion" class="text-button" type="button">Cancel move</button>
+      </div>
+    </dialog>
+
+    <dialog id="game-over-dialog" class="modal game-over-modal" aria-labelledby="game-over-title">
+      <div class="modal-inner">
+        <span id="game-over-icon" class="game-over-icon" aria-hidden="true">♜</span>
+        <span id="game-over-kicker" class="modal-eyebrow">GAME OVER</span>
+        <h2 id="game-over-title">Game drawn</h2>
+        <p id="game-over-message">No legal moves remain.</p>
+        <div class="modal-actions">
+          <button id="review-board" class="button button-secondary" type="button">Review board</button>
+          <button id="play-again" class="button button-primary" type="button">Play again</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

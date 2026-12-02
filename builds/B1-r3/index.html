@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202923">
+  <title>Kingside — Chess</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="chess.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Kingside chess home">
+        <span class="brand-mark" aria-hidden="true">♞</span>
+        <span>
+          <span class="brand-name">Kingside</span>
+          <span class="brand-tagline">The thoughtful chess board</span>
+        </span>
+      </a>
+      <div class="topbar-note">
+        <span class="local-dot" aria-hidden="true"></span>
+        Played locally · No account needed
+      </div>
+    </header>
+
+    <main class="game-layout">
+      <section class="board-column" aria-label="Chess game">
+        <div class="player-bar computer-bar">
+          <div class="player-identity">
+            <span class="avatar avatar-dark" aria-hidden="true">♞</span>
+            <span>
+              <span class="player-name">Computer <span class="color-label">· Black</span></span>
+              <span class="player-subtitle" id="computerLevel">Club opponent</span>
+            </span>
+          </div>
+          <span class="turn-indicator" id="blackTurnIndicator">Waiting</span>
+        </div>
+
+        <div class="board-frame" id="boardFrame">
+          <div class="board" id="board" role="grid" aria-label="Chess board. You play White."></div>
+
+          <div class="promotion-overlay" id="promotionOverlay" hidden>
+            <div class="promotion-dialog" role="dialog" aria-modal="true" aria-labelledby="promotionTitle">
+              <span class="dialog-eyebrow">Pawn promotion</span>
+              <h2 id="promotionTitle">Choose your piece</h2>
+              <p>Your pawn has reached the final rank.</p>
+              <div class="promotion-choices" id="promotionChoices">
+                <button type="button" data-promotion="q" aria-label="Promote to queen"><span>♕</span>Queen</button>
+                <button type="button" data-promotion="r" aria-label="Promote to rook"><span>♖</span>Rook</button>
+                <button type="button" data-promotion="b" aria-label="Promote to bishop"><span>♗</span>Bishop</button>
+                <button type="button" data-promotion="n" aria-label="Promote to knight"><span>♘</span>Knight</button>
+              </div>
+              <button class="text-button" id="cancelPromotion" type="button">Cancel move</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="player-bar human-bar">
+          <div class="player-identity">
+            <span class="avatar avatar-light" aria-hidden="true">♘</span>
+            <span>
+              <span class="player-name">You <span class="color-label">· White</span></span>
+              <span class="player-subtitle">Playing from the bottom</span>
+            </span>
+          </div>
+          <span class="turn-indicator active" id="whiteTurnIndicator">Your side</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="Game controls and moves">
+        <section class="status-card" id="statusCard" aria-live="polite" aria-atomic="true">
+          <div class="status-heading">
+            <span class="status-icon" id="statusIcon" aria-hidden="true">♟</span>
+            <div>
+              <p class="eyebrow" id="statusEyebrow">White to move</p>
+              <h1 id="statusTitle">Your move</h1>
+            </div>
+          </div>
+          <p class="status-detail" id="statusDetail">Choose a piece, then choose a highlighted square.</p>
+          <div class="result-actions" id="resultActions" hidden>
+            <button class="button button-primary" id="playAgainButton" type="button">Play again</button>
+            <button class="button button-secondary" id="reviewBoardButton" type="button">Review board</button>
+          </div>
+        </section>
+
+        <section class="panel difficulty-panel" aria-labelledby="difficultyLabel">
+          <div class="panel-heading">
+            <h2 id="difficultyLabel">Difficulty</h2>
+            <span id="difficultyHint">Looks ahead</span>
+          </div>
+          <div class="difficulty-switch" role="group" aria-label="Computer difficulty">
+            <button type="button" data-difficulty="easy" aria-pressed="false">Easy</button>
+            <button type="button" data-difficulty="medium" class="selected" aria-pressed="true">Medium</button>
+            <button type="button" data-difficulty="hard" aria-pressed="false">Hard</button>
+          </div>
+        </section>
+
+        <section class="panel moves-panel" aria-labelledby="movesHeading">
+          <div class="panel-heading moves-heading">
+            <div>
+              <p class="eyebrow">Algebraic notation</p>
+              <h2 id="movesHeading">Move history</h2>
+            </div>
+            <span class="move-count" id="moveCount">0 moves</span>
+          </div>
+          <div class="move-list-wrap" id="moveListWrap">
+            <div class="empty-moves" id="emptyMoves">
+              <span aria-hidden="true">♙</span>
+              <p>Your game starts here.<br>Make a move on the board.</p>
+            </div>
+            <ol class="move-list" id="moveList" aria-label="Moves in algebraic notation"></ol>
+          </div>
+        </section>
+
+        <div class="game-actions">
+          <button class="button button-secondary" id="undoButton" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7 4 12l5 5M5 12h8a6 6 0 0 1 6 6v1"/></svg>
+            Undo move
+          </button>
+          <button class="button button-dark" id="newGameButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.34 5.66M20 4v7h-7"/></svg>
+            New game
+          </button>
+        </div>
+
+        <section class="game-meta" aria-label="Draw rule status">
+          <div>
+            <span>Fifty-move counter</span>
+            <strong id="fiftyMoveCount">0 / 50</strong>
+          </div>
+          <div class="progress-track" aria-hidden="true"><span id="fiftyMoveProgress"></span></div>
+          <div class="repetition-line">
+            <span>Current position</span>
+            <strong id="repetitionCount">Once</strong>
+          </div>
+        </section>
+
+        <details class="rules-note">
+          <summary>Rules &amp; controls</summary>
+          <p>All standard rules are enforced: check, checkmate, stalemate, castling, en passant, promotion, fifty-move draws, and threefold repetition.</p>
+          <p>Click a piece, then its destination. On a keyboard, use Tab to reach the board, arrow keys to move, and Enter to select. Undo takes back your move and the computer’s reply. Keyboard: <kbd>U</kbd> undo, <kbd>N</kbd> new game.</p>
+        </details>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span>Kingside Chess</span>
+      <span>Standard rules · Human vs. computer · Runs entirely in your browser</span>
+    </footer>
+  </div>
+</body>
+</html>

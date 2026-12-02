@@ -1,0 +1,34 @@
+{
+ "A1": {
+  "name": "Ember & Oak marketing site",
+  "prompt": "Build a polished, single-page marketing site for a fictional specialty coffee subscription called \"Ember & Oak\". Include a hero, how-it-works, pricing tiers, testimonials, FAQ, and a footer, with smooth scroll animations and a responsive layout. Use plain HTML, CSS, and JS with no build step and no backend. Do not ask me questions. Only stop when the site is finished and open in my default browser."
+ },
+ "A2": {
+  "name": "GPU cloud operations dashboard",
+  "prompt": "Build a polished operations dashboard for a fictional GPU cloud platform, with active pods, GPU utilization, spend per day, top models by usage, a cost breakdown by GPU type, and a recent deployments table. Generate realistic mock data in the browser and label it as sample data. Make the charts interactive with tooltips, add date-range filtering, and support light and dark mode. Use plain HTML, CSS, and JS with a charting library from a CDN, and no backend. Do not ask me questions. Only stop when the dashboard is finished and open in my default browser."
+ },
+ "A3": {
+  "name": "Browser arcade game build",
+  "prompt": "Build a polished, fun arcade game that runs in the browser. Pick the concept yourself, but it needs a title screen, increasing difficulty, score with a saved high score, sound effects, particle effects, and game-over and restart screens. Use plain HTML, CSS, and JS with a canvas, no build step, and no backend. Do not ask me questions. Only stop when the game is finished, you have played it enough to know it works, and it's open in my default browser."
+ },
+ "A4": {
+  "name": "Lighthouse keeper six-panel comic",
+  "prompt": "Create a six-panel storyboard comic as one hand-written SVG file about a lighthouse keeper who discovers that the light is keeping something asleep. Give each panel a distinct composition and camera angle, a consistent character design and color palette across panels, and a caption or speech bubble per panel. Do not use any raster images or external assets. Do not ask me questions. Only stop when the SVG is finished, renders correctly, and is open in my default browser."
+ },
+ "A5": {
+  "name": "Blender neon alley chase shot",
+  "prompt": "Block out a 10-second previz shot in Blender using only primitive shapes: a courier on a bicycle chases a drone through a narrow neon-lit alley at night. Include the alley, the two subjects, basic lighting, a camera with a moving shot (not a static frame), and a simple animation of both subjects. Write it as a Python script and run it with Blender at /Applications/Blender.app/Contents/MacOS/Blender in background mode, then render a low-resolution preview video. Do not ask me questions. Only stop when the preview video exists, you have checked that it shows the scene, and it's open for me to watch."
+ },
+ "A6": {
+  "name": "Sprite stacking browser demo",
+  "prompt": "Build a browser demo of sprite stacking, a fake 3D pixel art technique. Define a small low-poly 90s sports car as a voxel model in code, around 24 x 43 pixels footprint and about 15 layers tall, with a body, windows, a roof, wheels, and a stripe in a cohesive pixel art palette. Cut it into flat horizontal slices and draw every slice on a canvas, each one lifted 1 pixel above the last. Turning all the slices by the same angle should rotate the car like a 3D model. Add slow auto-rotation, a drag-to-rotate control, a camera tilt slider that squashes the slices vertically, and a toggle that spreads the slices apart so the layers are visible. Render at a large integer scale with image smoothing off, so the pixels stay crisp, on a simple asphalt-and-grass ground. Use plain HTML, CSS, and JS with no build step and no backend. Do not ask me questions. Only stop when the car rotates cleanly from every angle with no gaps between layers, and it's open in my default browser.\n\nhere's the article: https://www.spritecook.ai/blog/sprite-stacking-pixel-art"
+ },
+ "A7": {
+  "name": "Interactive GPU cards page",
+  "prompt": "Recreate the attached screenshot as a working web page. Match the layout, colors, typography, spacing, and every card's content as closely as you can. Then make it interactive: the GPU search box filters the cards, the vRAM dropdown sorts them, clicking a card selects it, the deploy summary on the right updates its price per hour and breakdown, and the Deploy Pod button enables once a card is selected. Use plain HTML, CSS, and JS with no build step and no backend. Do not ask me questions. Only stop when the page is finished, you have compared it against the screenshot, and it's open in my default browser."
+ },
+ "A8": {
+  "name": "SwiftUI habit tracker build",
+  "prompt": "Build a polished SwiftUI iPhone app: a habit tracker with daily check-ins, streaks, a weekly progress view, and a settings screen. Store data locally. Create the project so it builds from the command line, build it with xcodebuild, install and launch it in an iOS Simulator, and fix any build errors. Do not ask me questions. Only stop when the app builds, runs, and is visible in the Simulator."
+ }
+}

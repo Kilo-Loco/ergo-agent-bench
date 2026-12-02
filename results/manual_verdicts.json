@@ -1,0 +1,67 @@
+{
+ "B1 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "overall good and this is the best version of the design because the pieces are easy to see and not just outlines | Harness: Game built and its own browser smoke test passed at about 10 min. The session then ended with a harness error: Ergo read a screenshot of the game and the text-only model rejected the image (HTTP 400, 2026-12-02 00:43:29 UTC). The CLI then waited on the agent-launched Brave window until it was closed."
+ },
+ "B1 r2": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": ""
+ },
+ "B1 r3": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": ""
+ },
+ "B2 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": ""
+ },
+ "B2 r2": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": ""
+ },
+ "B2 r3": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "This is the best looking one and has the best features for toggling, like auto orbit and being able to turn off different layers of the black hole"
+ },
+ "A1 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "Everything looks decent with smooth animations"
+ },
+ "A2 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "Looks good and used a good amount of color to make the data easy to read"
+ },
+ "A3 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "Very fun game where you have to stop the astroids from hitting a stationary core and need to move the panel around the core to prevent it being hit. Fun and difficult."
+ },
+ "A4 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "Looks decent for an SVG image. Story is coherent."
+ },
+ "A5 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "There's a good amount of detail and both the courier and animate smoothly."
+ },
+ "A6 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "The car is the right shape and looks good from every angle. Exploding the stack shows the layers as expected but the stack view in the sidebar doesn't tell me much. The rotation is way to fast on auto and sensitive when dragging."
+ },
+ "A8 r1": {
+  "verdict": "pass",
+  "judged_by": "user",
+  "notes": "Looks good. Had a small problem with the creation sheet expanding content past the edges of the phone. Really like that reminders are added through notifications and Dark mode works. Great that it included an app icon"
+ }
+}

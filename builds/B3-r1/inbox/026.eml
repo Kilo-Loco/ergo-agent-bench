@@ -1,0 +1,8 @@
+From: Mina Nakamura <mina.nakamura@example.org>
+To: support@kestrel-backup.example
+Subject: Intermittent problem
+Date: Sun, 29 Nov 2026 04:29:00 +0000
+Message-ID: <390ed8d84220c84f@example.mail>
+Content-Type: text/plain; charset=utf-8
+
+Hi, minor issue: the app crashes when I open the restore window, but restoring from the web works. Everything else seems fine. Mina Nakamura

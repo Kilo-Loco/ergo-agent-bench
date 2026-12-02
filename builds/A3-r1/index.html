@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#05060f">
+<title>AEGIS — Core Defense</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="shell">
+  <canvas id="game" aria-label="AEGIS arcade game canvas"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <button id="soundBtn" class="corner-btn" type="button" aria-label="Toggle sound">SOUND · ON</button>
+
+  <section id="titleScreen" class="screen">
+    <div class="panel title-panel">
+      <div class="eyebrow">DEEP SPACE DEFENSE NETWORK</div>
+      <h1 class="logo" data-text="AEGIS">AEGIS</h1>
+      <div class="tagline">CORE DEFENSE PROTOCOL</div>
+      <p class="brief">
+        Hostiles are inbound. You are the last shield.<br>
+        Rotate the aegis. Deflect the swarm. Protect the core.
+      </p>
+      <button id="startBtn" class="primary" type="button">INITIALIZE</button>
+      <div class="controls">
+        <span><kbd>←</kbd><kbd>→</kbd> / <kbd>A</kbd><kbd>D</kbd> ROTATE</span>
+        <span><kbd>MOUSE</kbd> AIM</span>
+        <span><kbd>SPACE</kbd> / CLICK PULSE</span>
+        <span><kbd>P</kbd> PAUSE</span>
+      </div>
+      <div class="best-line">HIGH SCORE&nbsp; <b id="titleBest">0</b></div>
+    </div>
+  </section>
+
+  <section id="gameoverScreen" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow danger">SIGNAL LOST</div>
+      <h2 class="title-danger">CORE BREACHED</h2>
+      <div id="newBest" class="badge hidden">NEW HIGH SCORE</div>
+      <div class="final-score"><span>SCORE</span><strong id="finalScore">0</strong></div>
+      <div class="stats">
+        <div><span>BEST</span><b id="finalBest">0</b></div>
+        <div><span>SURVIVED</span><b id="finalTime">0:00</b></div>
+        <div><span>WAVE</span><b id="finalWave">1</b></div>
+        <div><span>DEFLECTS</span><b id="finalDeflects">0</b></div>
+        <div><span>MAX STREAK</span><b id="finalCombo">0</b></div>
+      </div>
+      <button id="restartBtn" class="primary" type="button">RE-INITIALIZE</button>
+      <button id="titleBtn" class="ghost" type="button">TITLE SCREEN</button>
+      <p class="hint">or press <kbd>ENTER</kbd></p>
+    </div>
+  </section>
+
+  <section id="pauseScreen" class="screen hidden">
+    <div class="panel small">
+      <div class="eyebrow">SYSTEM SUSPENDED</div>
+      <h2>PAUSED</h2>
+      <button id="resumeBtn" class="primary" type="button">RESUME</button>
+      <p class="hint"><kbd>P</kbd> / <kbd>ESC</kbd> to resume · <kbd>M</kbd> to mute</p>
+    </div>
+  </section>
+
+  <button id="pulseBtn" class="hidden" type="button" aria-label="Fire pulse">PULSE</button>
+</main>
+<script src="game.js"></script>
+</body>
+</html>

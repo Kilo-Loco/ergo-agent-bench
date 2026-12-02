@@ -1,0 +1,13 @@
+From: Omar Tanaka <omar.tanaka@example.org>
+To: support@kestrel-backup.example
+Subject: Can't reach your servers
+Date: Sat, 28 Nov 2026 17:10:00 +0000
+Message-ID: <5a7ffb1cfc23164d@example.mail>
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+            Since about 12:40 this morning every backup fails with "503 Service Unavailable"
+            and the web dashboard won't load either. Is something down on your side?
+
+            Omar
